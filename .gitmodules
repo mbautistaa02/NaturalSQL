@@ -1,0 +1,3 @@
+[submodule "vendor/sqltoerdiagram"]
+	path = vendor/sqltoerdiagram
+	url = https://github.com/royalbhati/sqltoerdiagram.git
