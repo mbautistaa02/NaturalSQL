@@ -11,6 +11,7 @@ st.set_page_config(
     layout="wide",
 )
 
+
 @st.cache_resource(show_spinner="Generando diagrama ER...")
 def generate_er_diagram() -> tuple[str, str] | None:
     root = Path(__file__).resolve().parent
@@ -41,6 +42,84 @@ def generate_er_diagram() -> tuple[str, str] | None:
     return None
 
 
+def render_nl_guide() -> None:
+    st.subheader("1. Estructura general")
+    st.info(
+        "**[Verbo]** + **[Qué quieres ver]** + **[Filtros (opcional)]** + "
+        "**[Relaciones/Joins (opcional)]** + **[Agrupación (opcional)]** + "
+        "**[Orden (opcional)]** + **[Límite (opcional)]**"
+    )
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.markdown("### Verbos admitidos")
+        st.markdown(
+            "- **Listar / Mostrar:** `muéstrame`, `mostrar`, `lista`, `listar`, `dame`, `consulta`, `exponga`\n"
+            "- **Cálculos y conteos:** `calcula`, `cuenta`, `cuántos`, `cuántas`"
+        )
+
+        st.markdown("### Funciones de agregación")
+        st.markdown(
+            "Usa la estructura **`<función> de <columna>`**:\n"
+            "- `promedio de ...`\n"
+            "- `suma de ...`\n"
+            "- `mínimo de ...` / `máximo de ...`\n"
+            "- `cantidad de ...`"
+        )
+
+    with col2:
+        st.markdown("### Operadores de comparación")
+        st.markdown(
+            "- **Igualdad:** `igual a`, `=`, `en`\n"
+            "- **Desigualdad:** `distinto de`, `diferente a`, `!=`\n"
+            "- **Numéricos:** `mayor que`, `menor que`, `mayor o igual a`, `menor o igual que`, `más de`, `menos de`, `>`, `<`, `>=`, `<=`\n"
+            "- **Rangos:** `entre X y Y`, `desde X hasta Y`, `de X a Y`\n"
+            "- **Fechas:** `antes de`, `después de`\n"
+            "- **Texto:** `contiene 'texto'`, `empieza con 'texto'`, `termina con 'texto'`, `como 'texto'`"
+        )
+
+    st.divider()
+    st.subheader("2. Bloques opcionales")
+
+    with st.expander("Filtros (WHERE)", expanded=True):
+        st.markdown(
+            "Inicia con **`donde`**, **`que`**, **`con`**, **`cuyo`** o **`cuya`**. "
+            "Puedes combinar condiciones con **`y`** / **`o`** y negar con **`no`**."
+        )
+        st.code(
+            "Muéstrame los cursos que tienen más de 3 créditos\n"
+            "Muéstrame los cursos que no tienen más de 3 créditos\n"
+            "Muéstrame los cursos con créditos entre 3 y 5\n"
+            "Muéstrame los cursos cuyo nombre contiene 'Datos'",
+            language="text",
+        )
+
+    with st.expander("Relaciones entre tablas (JOIN)"):
+        st.markdown(
+            "Une entidades usando **`y sus`**, **`con sus`**, **`de`**, **`del`**, "
+            "**`pertenece a`**, **`asociados a`** o **`<verbo> por`**."
+        )
+        st.code(
+            "Muéstrame los cursos y sus profesores\n"
+            "Muéstrame los profesores del departamento de Computer Engineering\n"
+            "Muéstrame los cursos impartidos por profesores",
+            language="text",
+        )
+
+    with st.expander("Agrupación, Orden y Límite (GROUP BY, ORDER BY, LIMIT)"):
+        st.markdown(
+            "- **Agrupar:** `por <columna>`\n"
+            "- **Ordenar:** `ordenado por <columna> [ascendente | descendente]`\n"
+            "- **Limitar:** `límite <número>` o `primeros <número>` (también al inicio: `Dame los primeros 5 cursos`)"
+        )
+        st.code(
+            "Cuántos estudiantes por departamento\n"
+            "Lista los estudiantes ordenados por apellido\n"
+            "Dame los primeros 5 cursos",
+            language="text",
+        )
+
 
 status = generate_er_diagram()
 if status:
@@ -69,18 +148,24 @@ FRASES: List[str] = [
     "Muéstrame los cursos y sus profesores",
     "Muéstrame los profesores y sus departamentos",
     "Muéstrame los cursos y sus estudiantes",
+    "Muéstrame el PrimerNombre y Apellido de los estudiantes donde NotaSeccion mayor o igual a 80 y sus cursos ordenado por Apellido ascendente limite 10",
+    "Lista los estudiantes asociados al departamento de Computer Engineering ordenados por Apellido descendente limite 5",
+    "Muéstrame el NombreCurso y créditos de los cursos que tienen créditos entre 3 y 5 impartidos por profesores del departamento de Computer Engineering ordenado por créditos descendente",
+
 ]
 
-# 2. Título y descripción arriba, y una sola declaración de pestañas
 st.title("Natural SQL", icon=":material/translate:")
 st.markdown(
     "Usa el español para generar consultas SQL a partir de lenguaje natural."
 )
 
-tab_sql, tab_db = st.tabs(["Generar SQL", "Análisis de la base"])
+tab_sql, tab_db, tab_doc = st.tabs(["Generar SQL", "Análisis de la base", "Guía de uso"])
 
 with tab_db:
     render_db_analysis("identifier.sqlite", show_title=False)
+
+with tab_doc:
+    render_nl_guide()
 
 with tab_sql:
     with st.expander("Frases de ejemplo", expanded=True):
