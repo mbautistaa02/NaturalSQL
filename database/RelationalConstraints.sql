@@ -1,0 +1,12 @@
+CREATE INDEX IF NOT EXISTS idx_assists_assist ON ASSISTS (AssistID);
+CREATE INDEX IF NOT EXISTS idx_college_dean ON COLLEGE (DeanID);
+CREATE INDEX IF NOT EXISTS idx_course_curr ON COURSE (CurrCode);
+CREATE INDEX IF NOT EXISTS idx_takes_section ON TAKES (SectionID);
+CREATE INDEX IF NOT EXISTS idx_curriculum_dcode ON CURRICULUM (DCode);
+CREATE INDEX IF NOT EXISTS idx_department_cname ON DEPARTMENT (CName);
+CREATE INDEX IF NOT EXISTS idx_department_chair ON DEPARTMENT (ChairID);
+CREATE INDEX IF NOT EXISTS idx_department_darea ON DEPARTMENT (DArea);
+CREATE INDEX IF NOT EXISTS idx_fac_member_dcode ON FAC_MEMBER (DCode);
+CREATE INDEX IF NOT EXISTS idx_section_cocode ON SECTION (CoCode);
+CREATE INDEX IF NOT EXISTS idx_student_dcode ON STUDENT (DCode);
+CREATE INDEX IF NOT EXISTS idx_teaches_inst ON TEACHES (InstID);
