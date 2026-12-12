@@ -2,7 +2,7 @@ from antlr4 import InputStream
 
 from gen.SpanishSQLLexer import SpanishSQLLexer
 
-text = "MuéstraMe los cursos que tienen más de 3 créditos"
+text = "Muéstrame todos los empleados donde el salario sea mayor que 50000"
 
 lexer = SpanishSQLLexer(InputStream(text))
 

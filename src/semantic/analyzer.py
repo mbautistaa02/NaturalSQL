@@ -1,10 +1,16 @@
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
-from database import catalog as default_catalog
 from src.ast.nodes import Aggregate, Attribute, Condition, OrderBy, Query, Relation
 from src.errors.compilation_errors import SemanticError
 from src.generator.dialects import Dialect, SQLiteDialect
+from pathlib import Path
+from database import generate_catalog
+
+# Siempre lo genera en caso de que se suba una nueva base de datos, para evitar inconsistencias.
+if not Path(__file__).parent.joinpath("catalog.py").exists() or Path(__file__).parent.joinpath("catalog.py").exists():
+    generate_catalog.run()
+    from database import catalog as default_catalog
 
 
 @dataclass
@@ -62,7 +68,7 @@ class _DefaultCatalog:
 
     def get_computed_field(self, root: str, name: str):
         if name == "edad":
-            return ("STUDENT", "DOB", "age")
+            return ("ESTUDIANTE", "FechaNacimiento", "age")
         return None
 
     def is_aggregate_view(self, name: str) -> bool:
@@ -100,14 +106,14 @@ class SemanticAnalyzer:
         if query.group_by:
             group_select = f"{group_expression} AS {query.group_by.name.upper()}"
             if (
-                len(query.projection) == 1
-                and isinstance(query.projection[0], Aggregate)
+                    len(query.projection) == 1
+                    and isinstance(query.projection[0], Aggregate)
             ):
                 select = [group_select, resolver.select_item(query.projection[0])]
             elif (
-                len(query.projection) == 1
-                and isinstance(query.projection[0], Attribute)
-                and self.catalog.normalize(query.projection[0].name) in COUNT_LIKE
+                    len(query.projection) == 1
+                    and isinstance(query.projection[0], Attribute)
+                    and self.catalog.normalize(query.projection[0].name) in COUNT_LIKE
             ):
                 select = [group_select, "COUNT(*) AS TOTAL"]
             else:
@@ -231,9 +237,9 @@ class _Resolver:
 
         expression, table, column = self._resolve_attribute(condition.attribute)
         is_date = (
-            table is not None
-            and column is not None
-            and self.catalog.is_date_column(table, column)
+                table is not None
+                and column is not None
+                and self.catalog.is_date_column(table, column)
         )
 
         if condition.operator == "BETWEEN":
@@ -271,10 +277,10 @@ class _Resolver:
         if column:
             return f"{self.aliases[target]}.{column}", self.catalog.normalize(label).upper()
 
-        extra = self._find_table_from(target, "PERSON", set())
+        extra = self._find_table_from(target, "PERSONA", set())
         self._ensure_path(extra)
-        alias = self.aliases["PERSON"]
-        expression = f"({alias}.FNAME || ' ' || {alias}.LNAME)"
+        alias = self.aliases["PERSONA"]
+        expression = f"({alias}.PrimerNombre || ' ' || {alias}.Apellido)"
         return expression, self.catalog.normalize(label).upper()
 
     def join_entity(self, entity_name: str):
@@ -282,23 +288,23 @@ class _Resolver:
         if entity is None:
             raise SemanticError(f"Entidad no reconocida: {entity_name}")
 
-        if entity == "FAC_MEMBER" and self.root in {"COURSE", "SECTION"}:
+        if entity == "MIEMBRO_FACULTAD" and self.root in {"CURSO", "SECCION"}:
             return "INSTRUCTOR", self._find_table("INSTRUCTOR")
 
-        if entity == "STUDENT" and self.root in {"COURSE", "SECTION"}:
-            path = self._find_table("TAKES")
-            path.append(self._edge_between("TAKES", "STUDENT"))
-            return "STUDENT", path
+        if entity == "ESTUDIANTE" and self.root in {"CURSO", "SECCION"}:
+            path = self._find_table("CURSA")
+            path.append(self._edge_between("CURSA", "ESTUDIANTE"))
+            return "ESTUDIANTE", path
 
-        if entity == "COURSE" and self.root == "STUDENT":
-            path = self._find_table("TAKES")
-            path.extend(self._find_table_from("TAKES", "COURSE", set()))
-            return "COURSE", path
+        if entity == "CURSO" and self.root == "ESTUDIANTE":
+            path = self._find_table("CURSA")
+            path.extend(self._find_table_from("CURSA", "CURSO", set()))
+            return "CURSO", path
 
-        if entity == "COURSE" and self.root in {"FAC_MEMBER", "INSTRUCTOR"}:
+        if entity == "CURSO" and self.root in {"MIEMBRO_FACULTAD", "INSTRUCTOR"}:
             path = self._find_table("INSTRUCTOR")
-            path.extend(self._find_table_from("INSTRUCTOR", "COURSE", set()))
-            return "COURSE", path
+            path.extend(self._find_table_from("INSTRUCTOR", "CURSO", set()))
+            return "CURSO", path
 
         return entity, self._find_table(entity)
 
@@ -311,7 +317,7 @@ class _Resolver:
     def resolve_relation(self, relation: Relation) -> Optional[str]:
         if relation.kind == "TAUGHT_BY":
             entity_target = self.catalog.find_entity(relation.entity)
-            if entity_target in {None, "FAC_MEMBER", "INSTRUCTOR"}:
+            if entity_target in {None, "MIEMBRO_FACULTAD", "INSTRUCTOR"}:
                 target = "INSTRUCTOR"
             else:
                 target = entity_target
@@ -344,7 +350,7 @@ class _Resolver:
                 blocked.discard(target)
                 if target == "INSTRUCTOR":
                     blocked.update(
-                        {"PROFFESOR", "ASSOC_PROF", "ASSIST_PROF", "RES_ASSIST"}
+                        {"PROFESOR", "PROF_ASOCIADO", "PROF_ASISTENTE", "ASISTENTE_INV"}
                     )
                 extra = self._find_table_from(target, filter_table, blocked)
                 combined.extend(extra)
@@ -362,10 +368,10 @@ class _Resolver:
                 extra, alias, column = self._name_filter_path(target, path)
                 combined.extend(extra)
                 parameter = self._param(f"%{value}%")
-                if column in {"FNAME", "LNAME"}:
+                if column in {"PrimerNombre", "Apellido"}:
                     filter_sql = (
-                        f"(UPPER({alias}.FNAME) LIKE UPPER({parameter}) "
-                        f"OR UPPER({alias}.LNAME) LIKE UPPER({parameter}))"
+                        f"(UPPER({alias}.PrimerNombre) LIKE UPPER({parameter}) "
+                        f"OR UPPER({alias}.Apellido) LIKE UPPER({parameter}))"
                     )
                 else:
                     filter_sql = f"UPPER({alias}.{column}) LIKE UPPER({parameter})"
@@ -388,9 +394,9 @@ class _Resolver:
 
         blocked = {edge.from_table for edge in path} | {edge.to_table for edge in path}
         blocked.discard(target)
-        extra = self._find_table_from(target, "PERSON", blocked)
+        extra = self._find_table_from(target, "PERSONA", blocked)
         alias = f"r{len(path) + len(extra)}"
-        return extra, alias, "FNAME"
+        return extra, alias, "PrimerNombre"
 
     def _path_exists(self, edges, filter_sql: Optional[str]) -> str:
         first = edges[0]
@@ -507,19 +513,19 @@ class _Resolver:
                     self.extra_conditions.append(condition)
 
     def _gpa_expression(self) -> str:
-        path = self._find_table("STUDENT")
+        path = self._find_table("ESTUDIANTE")
         self._ensure_path(path)
-        student_alias = self.aliases["STUDENT"]
+        student_alias = self.aliases["ESTUDIANTE"]
         return (
-            "(SELECT AVG(gpa_t.SECPOINT) FROM TAKES gpa_t "
-            f"WHERE gpa_t.PERSONID = {student_alias}.PERSONID)"
+            "(SELECT AVG(gpa_t.NotaSeccion) FROM CURSA gpa_t "
+            f"WHERE gpa_t.PersonaID = {student_alias}.PersonaID)"
         )
 
     def _aggregate_condition(self, condition: Condition) -> str:
-        path = self._find_table("TAKES")
+        path = self._find_table("CURSA")
         if not path:
             raise SemanticError(
-                "El promedio requiere una entidad relacionada con TAKES, no TAKES directamente."
+                "El promedio requiere una entidad relacionada con CURSA, no CURSA directamente."
             )
 
         first = path[0]
@@ -544,13 +550,13 @@ class _Resolver:
             first_value = self._param(condition.value)
             second_value = self._param(condition.value2)
             parts.append(
-                f"HAVING AVG({takes_alias}.SECPOINT) "
+                f"HAVING AVG({takes_alias}.NotaSeccion) "
                 f"BETWEEN {first_value} AND {second_value}"
             )
         else:
             parameter = self._param(condition.value)
             parts.append(
-                f"HAVING AVG({takes_alias}.SECPOINT) {condition.operator} {parameter}"
+                f"HAVING AVG({takes_alias}.NotaSeccion) {condition.operator} {parameter}"
             )
 
         subquery = " ".join(parts)
