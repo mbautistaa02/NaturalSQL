@@ -100,7 +100,7 @@ class SemanticTest(unittest.TestCase):
         )
         self.assertEqual(
             resolved.where,
-            ["CAST(strftime('%Y', t1.DOB) AS INTEGER) > ?"],
+            ["CAST(strftime('%Y', t1.FechaNacimiento) AS INTEGER) > ?"],
         )
         self.assertEqual(resolved.params, [2000])
 
@@ -110,7 +110,7 @@ class SemanticTest(unittest.TestCase):
         )
         self.assertEqual(
             resolved.where,
-            ["CAST(strftime('%Y', t1.DOB) AS INTEGER) BETWEEN ? AND ?"],
+            ["CAST(strftime('%Y', t1.FechaNacimiento) AS INTEGER) BETWEEN ? AND ?"],
         )
         self.assertEqual(resolved.params, [2000, 2010])
 
@@ -124,7 +124,7 @@ class SemanticTest(unittest.TestCase):
             "Muéstrame los estudiantes con nacimiento después de 2000",
             dialect="oracle",
         )
-        self.assertEqual(resolved.where, ["EXTRACT(YEAR FROM t1.DOB) > :1"])
+        self.assertEqual(resolved.where, ["EXTRACT(YEAR FROM t1.FechaNacimiento) > :1"])
         self.assertEqual(resolved.params, [2000])
 
     def test_oracle_age_expression(self):
@@ -132,6 +132,7 @@ class SemanticTest(unittest.TestCase):
             "Muéstrame la edad de los estudiantes", dialect="oracle"
         )
         self.assertIn("MONTHS_BETWEEN(SYSDATE", resolved.select[0])
+        self.assertIn("FechaNacimiento", resolved.select[0])
         self.assertIn("AS EDAD", resolved.select[0])
 
     def test_contains_and_ends_with(self):

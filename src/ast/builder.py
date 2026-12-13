@@ -207,7 +207,15 @@ class ASTBuilder(SpanishSQLParserVisitor):
         return Aggregate(function=function, attribute=attr)
 
     def visitClausulaDonde(self, ctx: SpanishSQLParser.ClausulaDondeContext) -> list[Condition]:
-        return [self.visit(cond) for cond in ctx.condicion()]
+        conditions = []
+        for index, cond in enumerate(ctx.condicion()):
+            condition = self.visit(cond)
+            if index == 0:
+                condition.logical_operator = "AND"
+            else:
+                condition.logical_operator = "OR" if ctx.O() and index <= len(ctx.O()) else "AND"
+            conditions.append(condition)
+        return conditions
 
     def visitCondicion(self, ctx: SpanishSQLParser.CondicionContext) -> Condition:
         negated = bool(ctx.NO())

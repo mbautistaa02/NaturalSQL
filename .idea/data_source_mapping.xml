@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<project version="4">
-  <component name="DataSourcePerFileMappings">
-    <file url="file://$PROJECT_DIR$/database/RelationalConstraints.sql" value="e8b9d76e-f498-426a-a8b8-e2103b9a7406" />
-    <file url="file://$PROJECT_DIR$/database/schema.sql" value="e8b9d76e-f498-426a-a8b8-e2103b9a7406" />
-  </component>
-</project>

@@ -18,6 +18,7 @@ class Condition:
     value: Any
     value2: Any = None
     negated: bool = False
+    logical_operator: str = "AND"
 
 @dataclass
 class OrderBy:

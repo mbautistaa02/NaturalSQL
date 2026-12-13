@@ -35,6 +35,18 @@ class ParserTest(unittest.TestCase):
         query = parse_spanish("Dame los primeros 5 cursos")
         self.assertEqual(query.limit, 5)
 
+    def test_associated_department_relation(self):
+        query = parse_spanish(
+            "Lista los estudiantes asociados al departamento de Computer Engineering ordenados por Apellido descendente limite 5"
+        )
+        self.assertEqual(len(query.relations), 1)
+        relation = query.relations[0]
+        self.assertEqual(relation.kind, "BELONGS_TO")
+        self.assertEqual(relation.entity, "departamento")
+        self.assertEqual(relation.qualifier_value, "Computer Engineering")
+        self.assertEqual(query.order.direction, "DESC")
+        self.assertEqual(query.limit, 5)
+
     def test_relation_clause(self):
         query = parse_spanish(
             "Muéstrame los cursos impartidos por profesores del departamento de Computer Engineering"
@@ -45,6 +57,22 @@ class ParserTest(unittest.TestCase):
         self.assertEqual(relation.entity, "profesores")
         self.assertEqual(relation.qualifier_entity, "departamento")
         self.assertEqual(relation.qualifier_value, "Computer Engineering")
+
+    def test_general_synonyms_and_questions(self):
+        query = parse_spanish("Obtén los cursos")
+        self.assertEqual(query.entity, "cursos")
+
+        query = parse_spanish("¿Cuáles son los cursos?")
+        self.assertEqual(query.entity, "cursos")
+
+    def test_or_conditions_keep_connector(self):
+        query = parse_spanish("Muéstrame cursos con créditos mayores a 5 o menores a 2")
+        self.assertEqual(len(query.conditions), 2)
+        self.assertEqual(query.conditions[1].logical_operator, "OR")
+
+    def test_comma_projection_is_normalized(self):
+        query = parse_spanish("Muéstrame nombre, apellido y edad de los estudiantes")
+        self.assertEqual([item.name for item in query.projection], ["nombre", "apellido", "edad"])
 
     def test_negated_condition(self):
         query = parse_spanish("Muéstrame los cursos que no tienen más de 3 créditos")

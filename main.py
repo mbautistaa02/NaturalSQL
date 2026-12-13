@@ -126,17 +126,11 @@ def render_nl_guide() -> None:
         st.code(
             "Inserta en cursos NombreCurso='Datos', Creditos=3\n"
             "Agrega un curso llamado Arquitectura con 4 créditos y 3 nivel\n"
-            "Añade un curso nombre Arquitectura con creaditos = 4\n"
             "Registra un curso con nombre Arquitectura y Creditos igual a 4\n"
             "Actualiza cursos establece Creditos=4 donde CodCurso igual a 1\n"
             "Cambia los créditos a 4 en el curso Arquitectura\n"
             "Elimina cursos donde CodCurso igual a 1\n"
-            "Borra el curso cuyo nombre sea Arquitectura\n"
-            "Retira el curso con nombre Arquitectura\n"
-            "Suprime el curso cuyo nombre es Arquitectura\n"
-            "Añade un curso llamado Arquitectura con Creditos igual a 4\n"
-            "Registra un curso con nombre Arquitectura y creaditos igual a 4\n"
-            "Modifica el curso llamado Arquitectura estableciendo Creditos=4",
+            "Borra el curso cuyo nombre sea Arquitectura",
             language="text",
         )
 
@@ -176,39 +170,38 @@ if status:
 
 FRASES: List[str] = [
     "Muéstrame los cursos",
-    "Muéstrame cursos que tienen más de 3 créditos",
-    "Muéstrame los estudiantes con promedio mayor a 70",
-    "Dame el promedio de calificaciones de los estudiantes",
-    "Muéstrame el nombre y apellido de los estudiantes",
+    "Devuelve todas las materias",
+    "Busca asignaturas con más de 3 créditos",
+    "Muéstrame nombre y apellido de los estudiantes",
+    "Muéstrame nombre, apellido y edad de los estudiantes",
+    "Dame código y nombre de los cursos",
+    "Lista nombre y oficina de los departamentos",
     "Lista los estudiantes ordenados por apellido",
+    "Lista los cursos ordenados por créditos descendente",
     "Cuántos estudiantes hay",
-    "Dame los primeros 5 cursos",
-    "Muéstrame los cursos impartidos por profesores",
-    "Muéstrame los cursos impartidos por profesores del departamento de Computer Engineering",
-    "Muéstrame los profesores del departamento de Computer Engineering",
-    "Muéstrame los cursos que no tienen más de 3 créditos",
+    "Cuenta el número de cursos",
+    "Cuántos estudiantes por departamento",
+    "Dame el promedio de calificaciones de los estudiantes",
+    "Dame el promedio de calificaciones de los estudiantes por departamento",
+    "Muéstrame el máximo de créditos de los cursos",
+    "Muéstrame el mínimo de créditos de los cursos",
+    "Muéstrame los estudiantes con promedio mayor a 70",
     "Muéstrame los cursos con créditos entre 3 y 5",
     "Muéstrame los cursos cuyo nombre contiene 'Datos'",
-    "Cuántos estudiantes por departamento",
+    "Muéstrame los cursos cuyo nombre empieza con 'A'",
+    "Muéstrame los cursos cuyo nombre termina con 'ión'",
+    "Muéstrame los cursos que no tienen más de 3 créditos",
+    "Dame los primeros 5 cursos",
     "Muéstrame los cursos y sus profesores",
-    "Muéstrame los profesores y sus departamentos",
+    "Muéstrame los cursos impartidos por profesores",
+    "Muéstrame los profesores del departamento de Computer Engineering",
     "Muéstrame los cursos y sus estudiantes",
     "Muéstrame el PrimerNombre y Apellido de los estudiantes donde NotaSeccion mayor o igual a 80 y sus cursos ordenado por Apellido ascendente limite 10",
     "Lista los estudiantes asociados al departamento de Computer Engineering ordenados por Apellido descendente limite 5",
     "Muéstrame el NombreCurso y créditos de los cursos que tienen créditos entre 3 y 5 impartidos por profesores del departamento de Computer Engineering ordenado por créditos descendente",
     "Inserta en cursos NombreCurso='Datos', Creditos=3",
-    "Agrega un curso llamado Arquitectura con 4 créditos",
     "Actualiza cursos establece Creditos=4 donde CodCurso igual a 1",
-    "Cambia los créditos a 4 en el curso Arquitectura",
     "Elimina cursos donde CodCurso igual a 1",
-    "Borra el curso cuyo nombre sea Arquitectura",
-    "Añade un curso llamado Arquitectura con Creditos igual a 4",
-    "Registra un curso con nombre Arquitectura y creaditos igual a 4",
-    "Modifica el curso llamado Arquitectura estableciendo Creditos=4",
-    "Borra el curso llamado Arquitectura",
-    "Retira el curso nombre Arquitectura",
-    "Suprime el curso cuyo nombre sea Arquitectura",
-
 ]
 
 st.title("Natural SQL", icon=":material/translate:")

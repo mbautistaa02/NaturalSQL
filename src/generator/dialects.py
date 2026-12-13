@@ -31,7 +31,7 @@ class OracleDialect(Dialect):
         return f"EXTRACT(YEAR FROM {expression})"
 
     def age(self, alias: str) -> str:
-        return f"TRUNC(MONTHS_BETWEEN(SYSDATE, {alias}.DOB) / 12)"
+        return f"TRUNC(MONTHS_BETWEEN(SYSDATE, {alias}.FechaNacimiento) / 12)"
 
     def limit(self, count: int) -> str:
         return f"FETCH FIRST {count} ROWS ONLY"
@@ -48,7 +48,7 @@ class SQLiteDialect(Dialect):
 
     def age(self, alias: str) -> str:
         return (
-            f"CAST((julianday('now') - julianday({alias}.DOB)) / 365.25 "
+            f"CAST((julianday('now') - julianday({alias}.FechaNacimiento)) / 365.25 "
             "AS INTEGER)"
         )
 

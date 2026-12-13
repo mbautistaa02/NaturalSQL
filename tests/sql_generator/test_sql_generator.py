@@ -14,6 +14,43 @@ class SqliteGeneratorTest(unittest.TestCase):
         self.assertEqual(sql, "SELECT\n  COUNT(*) AS TOTAL\nFROM STUDENT t1")
         self.assertEqual(params, [])
 
+    def test_associated_department_query(self):
+        sql, params = compile_spanish_to_sql(
+            "Lista los estudiantes asociados al departamento de Computer Engineering ordenados por Apellido descendente limite 5"
+        )
+        self.assertIn("JOIN PERSONA", sql)
+        self.assertIn("DEPARTAMENTO", sql)
+        self.assertIn("Computer Engineering", repr(params))
+        self.assertIn("ORDER BY t2.Apellido DESC", sql)
+        self.assertIn("LIMIT 5", sql)
+
+    def test_multiple_columns(self):
+        sql, params = compile_spanish_to_sql(
+            "Muéstrame nombre y apellido de los estudiantes"
+        )
+        self.assertIn("t2.PrimerNombre AS NOMBRE", sql)
+        self.assertIn("t2.Apellido AS APELLIDO", sql)
+        self.assertEqual(params, [])
+
+        sql, _ = compile_spanish_to_sql(
+            "Muéstrame nombre, apellido y edad de los estudiantes"
+        )
+        self.assertIn("t2.PrimerNombre AS NOMBRE", sql)
+        self.assertIn("t2.Apellido AS APELLIDO", sql)
+        self.assertIn("AS EDAD", sql)
+
+        sql, _ = compile_spanish_to_sql("Dame código y nombre de los cursos")
+        self.assertIn("t1.CodCurso AS CÓDIGO", sql)
+        self.assertIn("t1.NombreCurso AS NOMBRE", sql)
+
+    def test_average_grades_query(self):
+        sql, params = compile_spanish_to_sql(
+            "Dame el promedio de calificaciones de los estudiantes"
+        )
+        self.assertIn("AVG(t2.NotaSeccion) AS PROMEDIO", sql)
+        self.assertIn("JOIN CURSA t2", sql)
+        self.assertEqual(params, [])
+
     def test_condition_uses_qmark_parameter(self):
         sql, params = compile_spanish_to_sql(
             "Muéstrame cursos que tienen más de 3 créditos"
@@ -58,6 +95,17 @@ class SqliteGeneratorTest(unittest.TestCase):
         self.assertIn("NOT (t1.CREDITS > ?)", sql)
         self.assertEqual(params, [3])
 
+    def test_or_condition_and_distinct(self):
+        sql, params = compile_spanish_to_sql(
+            "Muéstrame cursos con créditos mayores a 5 o menores a 2"
+        )
+        self.assertIn("t1.Creditos > ?", sql)
+        self.assertIn("OR t1.Creditos < ?", sql)
+        self.assertEqual(params, [5, 2])
+
+        sql, _ = compile_spanish_to_sql("Lista los cursos sin repetir")
+        self.assertIn("SELECT DISTINCT", sql)
+
     def test_crud_mutations(self):
         sql, params = compile_spanish_to_sql(
             "Inserta en cursos NombreCurso='Datos', Creditos=3"
@@ -97,13 +145,14 @@ class SqliteGeneratorTest(unittest.TestCase):
         sql, params = compile_spanish_to_sql(
             "Muéstrame los estudiantes con nacimiento después de 2000"
         )
-        self.assertIn("CAST(strftime('%Y', t1.DOB) AS INTEGER) > ?", sql)
+        self.assertIn("CAST(strftime('%Y', t1.FechaNacimiento) AS INTEGER) > ?", sql)
         self.assertEqual(params, [2000])
 
         sql, params = compile_spanish_to_sql(
             "Muéstrame la edad de los estudiantes"
         )
         self.assertIn("julianday('now')", sql)
+        self.assertIn("FechaNacimiento", sql)
         self.assertIn("AS EDAD", sql)
 
 
@@ -126,13 +175,14 @@ class OracleGeneratorTest(unittest.TestCase):
             "Muéstrame los estudiantes con nacimiento después de 2000",
             dialect="oracle",
         )
-        self.assertIn("EXTRACT(YEAR FROM t1.DOB) > :1", sql)
+        self.assertIn("EXTRACT(YEAR FROM t1.FechaNacimiento) > :1", sql)
         self.assertEqual(params, [2000])
 
         sql, _ = compile_spanish_to_sql(
             "Muéstrame la edad de los estudiantes", dialect="oracle"
         )
         self.assertIn("MONTHS_BETWEEN(SYSDATE", sql)
+        self.assertIn("FechaNacimiento", sql)
 
 
 class DialectValidationTest(unittest.TestCase):

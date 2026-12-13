@@ -61,7 +61,21 @@ class _DefaultCatalog:
         return default_catalog.normalize(text)
 
     def find_entity(self, name: str):
-        return default_catalog.find_entity(name)
+        entity_aliases = {
+            "asignatura": "CURSO",
+            "asignaturas": "CURSO",
+            "materia": "CURSO",
+            "materias": "CURSO",
+            "docente": "PROFESOR",
+            "docentes": "PROFESOR",
+            "profesor": "PROFESOR",
+            "profesores": "PROFESOR",
+            "alumno": "ESTUDIANTE",
+            "alumnos": "ESTUDIANTE",
+            "telefono": "PERSONA",
+        }
+        normalized = default_catalog.normalize(name)
+        return entity_aliases.get(normalized) or default_catalog.find_entity(name)
 
     def find_columns(self, table: str, name: str):
         normalized = default_catalog.normalize(name)
@@ -70,6 +84,20 @@ class _DefaultCatalog:
             "credito": "creditos",
             "codnombre": "codcurso",
             "codigonombre": "codcurso",
+            "asignatura": "nombrecurso",
+            "asignaturas": "nombrecurso",
+            "materia": "nombrecurso",
+            "materias": "nombrecurso",
+            "calificacion": "notaseccion",
+            "calificaciones": "notaseccion",
+            "nota": "notaseccion",
+            "notas": "notaseccion",
+            "telefono": "telefono",
+            "teléfono": "telefono",
+            "direccion": "direccion",
+            "dirección": "direccion",
+            "departamentos": "nombredepto",
+            "departamento": "nombredepto",
         }
         resolved_name = aliases.get(normalized, name)
         columns = default_catalog.find_columns(table, resolved_name)
@@ -200,7 +228,14 @@ class SemanticAnalyzer:
             expression, label = resolver.join_name(target, join_relation.entity)
             select.append(f"{expression} AS {label}")
 
-        where = [resolver.resolve_condition(condition) for condition in query.conditions]
+        where = []
+        for index, condition in enumerate(query.conditions):
+            resolved_condition = resolver.resolve_condition(condition)
+            if index == 0:
+                where.append(resolved_condition)
+            else:
+                connector = getattr(condition, "logical_operator", "AND")
+                where.append(f"{connector} {resolved_condition}")
         where.extend(resolver.extra_conditions)
         for relation in query.relations:
             condition = resolver.resolve_relation(relation)
@@ -270,6 +305,26 @@ class _Resolver:
 
         if name == "gpa":
             return self._gpa_expression(), None, None
+
+        root_aliases = {
+            ("ESTUDIANTE", "nombre"): ("PERSONA", "PrimerNombre"),
+            ("ESTUDIANTE", "nombres"): ("PERSONA", "PrimerNombre"),
+            ("ESTUDIANTE", "apellido"): ("PERSONA", "Apellido"),
+            ("ESTUDIANTE", "apellidos"): ("PERSONA", "Apellido"),
+            ("CURSO", "codigo"): ("CURSO", "CodCurso"),
+            ("CURSO", "código"): ("CURSO", "CodCurso"),
+            ("ESTUDIANTE", "codigo"): ("ESTUDIANTE", "PersonaID"),
+            ("ESTUDIANTE", "código"): ("ESTUDIANTE", "PersonaID"),
+            ("DEPARTAMENTO", "codigo"): ("DEPARTAMENTO", "CodDepto"),
+            ("DEPARTAMENTO", "código"): ("DEPARTAMENTO", "CodDepto"),
+        }
+        root_alias = root_aliases.get((self.root, name))
+        if root_alias:
+            table, column = root_alias
+            path = self._find_table(table)
+            self._ensure_path(path)
+            expression = f"{self.aliases[table]}.{column}"
+            return expression, table, column
 
         computed = self.catalog.get_computed_field(self.root, name)
         if computed:

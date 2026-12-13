@@ -122,7 +122,34 @@ def _parse_mutation(text: str):
     return None
 
 
+def _normalize_natural_query(text: str) -> str:
+    normalized = text.strip()
+    replacements = (
+        (r"(?i)^\s*obt(?:én|en|iene)\b", "Muéstrame"),
+        (r"(?i)^\s*(?:devuelve|devuélveme|recupera)\b", "Muéstrame"),
+        (r"(?i)^\s*(?:busca|ver|consulta)\b", "Muéstrame"),
+        (r"(?i)^\s*(?:¿)?cuáles\s+son\s+(?:los|las)?\s*", "Muéstrame los "),
+        (r"(?i)^\s*ordena(?:r)?\b", "Lista"),
+        (r"(?i)\bdecreciente\b", "descendente"),
+        (r"(?i)\bcreciente\b", "ascendente"),
+        (r"(?i)\bdistintos?\b", "diferentes"),
+        (r"(?i)\b(?:número|numero|total)\s+de\b", "cantidad de"),
+        (r"(?i)\bmayores\b", "mayor"),
+        (r"(?i)\bmenores\b", "menor"),
+        (r"(?i)\b(asociados?|pertenecientes?)\s+al\b", r"\1 a el"),
+    )
+    for pattern, replacement in replacements:
+        normalized = re.sub(pattern, replacement, normalized)
+
+    normalized = normalized.replace("¿", "").replace("?", "")
+    if not re.match(r"(?i)^\s*(?:insertar|inserta|agregar|agrega|crear|crea|añadir|añade|registrar|registra|guardar|guarda|actualizar|actualiza|modificar|modifica|cambiar|cambia|poner|pone|eliminar|elimina|borrar|borra|quitar|quita|retirar|retira|suprimir|suprime)\b", normalized):
+        normalized = re.sub(r"\s*,\s*", " y ", normalized)
+    normalized = re.sub(r"\s+", " ", normalized).strip()
+    return normalized
+
+
 def parse_spanish(text: str):
+    text = _normalize_natural_query(text)
     lexer = SpanishSQLLexer(InputStream(text))
     lexer_errors = LexerErrorListener()
     lexer.removeErrorListeners()
@@ -140,7 +167,10 @@ def parse_spanish(text: str):
     if parser_errors.errors:
         raise SyntaxError("; ".join(parser_errors.errors))
 
-    return ASTBuilder().visit(tree)
+    query = ASTBuilder().visit(tree)
+    if hasattr(query, "distinct") and re.search(r"(?i)\b(?:sin repetir|únicos|unicos|no duplicados)\b", text):
+        query.distinct = True
+    return query
 
 
 def compile_spanish_to_sql(text: str, dialect: str = "sqlite"):

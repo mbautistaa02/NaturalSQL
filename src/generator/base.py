@@ -32,13 +32,13 @@ class SQLGenerator:
                 lines = [f"UPDATE {query.table}", "SET " + ", ".join(assignments)]
                 if query.where:
                     lines.append("WHERE")
-                    lines.extend(f"  {condition}{' AND' if index < len(query.where) - 1 else ''}" for index, condition in enumerate(query.where))
+                    lines.extend(f"  {condition}" if condition.startswith(("AND ", "OR ")) or index == len(query.where) - 1 else f"  {condition} AND" for index, condition in enumerate(query.where))
                 return "\n".join(lines)
 
             lines = [f"DELETE FROM {query.table}"]
             if query.where:
                 lines.append("WHERE")
-                lines.extend(f"  {condition}{' AND' if index < len(query.where) - 1 else ''}" for index, condition in enumerate(query.where))
+                lines.extend(f"  {condition}" if condition.startswith(("AND ", "OR ")) or index == len(query.where) - 1 else f"  {condition} AND" for index, condition in enumerate(query.where))
             return "\n".join(lines)
 
         prefix = "SELECT DISTINCT" if query.distinct else "SELECT"
@@ -56,7 +56,8 @@ class SQLGenerator:
         if query.where:
             lines.append("WHERE")
             for index, condition in enumerate(query.where):
-                connector = " AND" if index < len(query.where) - 1 else ""
+                starts_with_connector = condition.startswith(("AND ", "OR "))
+                connector = "" if starts_with_connector or index == len(query.where) - 1 else " AND"
                 lines.append(f"  {condition}{connector}")
 
         if query.group_by:
