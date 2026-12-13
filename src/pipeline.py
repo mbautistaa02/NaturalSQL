@@ -142,6 +142,22 @@ def _normalize_natural_query(text: str) -> str:
         normalized = re.sub(pattern, replacement, normalized)
 
     normalized = normalized.replace("¿", "").replace("?", "")
+
+    # Expresiones equivalentes para promedios por estudiante.
+    normalized = re.sub(r"(?i)\bnota promedio\b", "promedio de NotaSeccion", normalized)
+    normalized = re.sub(r"(?i)\bpromedio de las notas\b", "promedio de NotaSeccion", normalized)
+    normalized = re.sub(r"(?i)\bpromedio de calificaciones\b", "promedio de NotaSeccion", normalized)
+    normalized = re.sub(r"(?i)\b(?:de )?cada\s+", "", normalized)
+
+    if (
+        re.search(r"(?i)\b(?:estudiante|estudiantes)\b", normalized)
+        and re.search(r"(?i)\bnombre\b", normalized)
+        and re.search(r"(?i)\bpromedio\b", normalized)
+        and not re.search(r"(?i)\bpor\b", normalized)
+    ):
+        projection = "nombre y apellido y" if re.search(r"(?i)\bapellido\b", normalized) else "nombre y"
+        normalized = f"Muéstrame {projection} promedio de NotaSeccion de los estudiantes por código"
+
     if not re.match(r"(?i)^\s*(?:insertar|inserta|agregar|agrega|crear|crea|añadir|añade|registrar|registra|guardar|guarda|actualizar|actualiza|modificar|modifica|cambiar|cambia|poner|pone|eliminar|elimina|borrar|borra|quitar|quita|retirar|retira|suprimir|suprime)\b", normalized):
         normalized = re.sub(r"\s*,\s*", " y ", normalized)
     normalized = re.sub(r"\s+", " ", normalized).strip()

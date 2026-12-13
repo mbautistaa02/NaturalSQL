@@ -51,6 +51,15 @@ class SqliteGeneratorTest(unittest.TestCase):
         self.assertIn("JOIN CURSA t2", sql)
         self.assertEqual(params, [])
 
+    def test_average_grade_per_student(self):
+        sql, params = compile_spanish_to_sql(
+            "Muéstrame nombre y nota promedio de cada estudiante"
+        )
+        self.assertIn("t2.PrimerNombre AS NOMBRE", sql)
+        self.assertIn("AVG(t3.NotaSeccion) AS PROMEDIO", sql)
+        self.assertIn("GROUP BY", sql)
+        self.assertEqual(params, [])
+
     def test_condition_uses_qmark_parameter(self):
         sql, params = compile_spanish_to_sql(
             "Muéstrame cursos que tienen más de 3 créditos"

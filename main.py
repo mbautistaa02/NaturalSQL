@@ -79,7 +79,8 @@ def render_nl_guide() -> None:
     with col1:
         st.markdown("### Verbos admitidos")
         st.markdown(
-            "- **Listar / Mostrar:** `muéstrame`, `mostrar`, `lista`, `listar`, `dame`, `consulta`, `exponga`\n"
+            "- **Listar / Mostrar:** `muéstrame`, `mostrar`, `selecciona`, `lista`, `listar`, `dame`, `consulta`, `exponga`\n"
+            "- **Sinónimos admitidos:** `obtén`, `obtiene`, `devuelve`, `devuélveme`, `recupera`, `busca`, `ver`, `¿cuáles son?`\n"
             "- **Cálculos y conteos:** `calcula`, `cuenta`, `cuántos`, `cuántas`"
         )
 
@@ -90,6 +91,11 @@ def render_nl_guide() -> None:
             "- `suma de ...`\n"
             "- `mínimo de ...` / `máximo de ...`\n"
             "- `cantidad de ...`"
+        )
+        st.markdown(
+            "**Promedio por entidad:** incluye una entidad y usa `por` para calcular una fila por estudiante, curso o departamento:\n"
+            "- `nombre y promedio de NotaSeccion de los estudiantes por código`\n"
+            "- `nombre y apellido y promedio de NotaSeccion de los estudiantes por código`"
         )
 
     with col2:
@@ -121,7 +127,8 @@ def render_nl_guide() -> None:
 
     with st.expander("Operaciones CRUD"):
         st.markdown(
-            "Use **Inserta**, **Actualiza** o **Elimina**. Las actualizaciones y eliminaciones requieren **donde**."
+            "Usa **Inserta/agrega/crea/registra/añade/guarda**, **Actualiza/modifica/cambia/poner** o **Elimina/borra/quitar/retira/suprime**. "
+            "Las actualizaciones y eliminaciones requieren **donde**; también puedes usar asignaciones naturales como `NombreCurso='Datos'` o `créditos igual a 4`."
         )
         st.code(
             "Inserta en cursos NombreCurso='Datos', Creditos=3\n"
@@ -149,10 +156,14 @@ def render_nl_guide() -> None:
     with st.expander("Agrupación, Orden y Límite (GROUP BY, ORDER BY, LIMIT)"):
         st.markdown(
             "- **Agrupar:** `por <columna>`\n"
+            "- **Sin duplicados:** `sin repetir`, `únicos`, `no duplicados`\n"
             "- **Ordenar:** `ordenado por <columna> [ascendente | descendente]`\n"
             "- **Limitar:** `límite <número>` o `primeros <número>` (también al inicio: `Dame los primeros 5 cursos`)"
         )
         st.code(
+            "Muéstrame nombre y nota promedio de cada estudiante\n"
+            "Muéstrame nombre y apellido y promedio de NotaSeccion de cada estudiante\n"
+            "Lista los cursos sin repetir\n"
             "Cuántos estudiantes por departamento\n"
             "Lista los estudiantes ordenados por apellido\n"
             "Dame los primeros 5 cursos",
@@ -182,6 +193,8 @@ FRASES: List[str] = [
     "Cuenta el número de cursos",
     "Cuántos estudiantes por departamento",
     "Dame el promedio de calificaciones de los estudiantes",
+    "Muéstrame nombre y nota promedio de cada estudiante",
+    "Muéstrame nombre y apellido y promedio de NotaSeccion de cada estudiante",
     "Dame el promedio de calificaciones de los estudiantes por departamento",
     "Muéstrame el máximo de créditos de los cursos",
     "Muéstrame el mínimo de créditos de los cursos",

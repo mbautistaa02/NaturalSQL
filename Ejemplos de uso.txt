@@ -1,0 +1,461 @@
+EJEMPLOS DE USO - NATURALSQL
+=============================
+
+Este archivo muestra entradas en lenguaje natural, el SQL generado y una muestra representativa de la salida producida por la base actual.
+
+
+1. Consulta básica de todos los cursos
+-------------------------------------
+Entrada:
+Muéstrame los cursos
+
+SQL generado:
+SELECT t1.* FROM CURSO t1
+
+Salida (muestra):
+CodCurso | NombreCurso                     | Creditos | Nivel
+1004     | Matematik II                    | 1        | 2
+1005     | Fizik II                        | 1        | 2
+1006     | Ayrık Yapılar                   | 1        | 2
+1007     | Algoritma ve Programlama II     | 1        | 2
+1008     | Introduction to Computer Science| 1        | 3
+
+Filas devueltas: 117
+
+
+2. Selección de columnas
+------------------------
+Entrada:
+Dame código y nombre de los cursos
+
+SQL generado:
+SELECT t1.CodCurso AS CÓDIGO, t1.NombreCurso AS NOMBRE FROM CURSO t1
+
+Salida (muestra):
+CÓDIGO | NOMBRE
+1004   | Matematik II
+1005   | Fizik II
+1006   | Ayrık Yapılar
+1007   | Algoritma ve Programlama II
+1008   | Introduction to Computer Science
+
+Filas devueltas: 117
+
+
+3. Nombre y apellido de estudiantes
+----------------------------------
+Entrada:
+Muéstrame nombre y apellido de los estudiantes
+
+SQL generado:
+SELECT t2.PrimerNombre AS NOMBRE, t2.Apellido AS APELLIDO
+FROM ESTUDIANTE t1
+JOIN PERSONA t2 ON t2.PersonaID = t1.PersonaID
+
+Salida (muestra):
+NOMBRE    | APELLIDO
+Muhammet  | Şancı
+Leman     | Sultanova
+Altuğ     | Şahin
+Doğuş     | Şengül
+Murat     | Koruk
+
+Filas devueltas: 400
+
+
+4. Nombre y oficina de departamentos
+------------------------------------
+Entrada:
+Lista nombre y oficina de los departamentos
+
+SQL generado:
+SELECT t1.NombreDepto AS NOMBRE, t1.OficinaDepto AS OFICINA
+FROM DEPARTAMENTO t1
+
+Salida (muestra):
+NOMBRE                                      | OFICINA
+EU Department of Computer Engineering        | Bornova / İzmir
+METU Department of Computer Engineering      | Çankaya / Ankara
+METU Department of Software Engineering      | Çankaya / Ankara
+HU Department of Computer Engineering        | Beytepe / Ankara
+HU Department of ArtificiaI Intelligence...  | Beytepe / Ankara
+
+Filas devueltas: 9
+
+
+5. Conteo general de estudiantes
+---------------------------------
+Entrada:
+Cuántos estudiantes hay
+
+SQL generado:
+SELECT COUNT(*) AS TOTAL FROM ESTUDIANTE t1
+
+Salida:
+TOTAL
+400
+
+
+6. Conteo general de cursos
+----------------------------
+Entrada:
+Cuenta el número de cursos
+
+SQL generado:
+SELECT COUNT(*) AS TOTAL FROM CURSO t1
+
+Salida:
+TOTAL
+117
+
+
+7. Conteo agrupado por departamento
+-----------------------------------
+Entrada:
+Cuántos estudiantes por departamento
+
+SQL generado:
+SELECT t2.NombreDepto AS DEPARTAMENTO, COUNT(*) AS TOTAL
+FROM ESTUDIANTE t1
+JOIN DEPARTAMENTO t2 ON t2.CodDepto = t1.CodDepto
+GROUP BY t2.NombreDepto
+
+Salida (muestra):
+DEPARTAMENTO                                      | TOTAL
+EU Department of Computer Engineering              | 128
+HU Department of ArtificiaI Intelligence Engineering| 52
+HU Department of Computer Engineering              | 24
+ITU Department of Artificial Intelligence Engineering| 36
+ITU Department of Computer Engineering             | 44
+
+Filas devueltas: 9
+
+
+8. Promedio global de calificaciones
+------------------------------------
+Entrada:
+Dame el promedio de calificaciones de los estudiantes
+
+SQL generado:
+SELECT AVG(t2.NotaSeccion) AS PROMEDIO
+FROM ESTUDIANTE t1
+JOIN CURSA t2 ON t2.PersonaID = t1.PersonaID
+
+Salida:
+PROMEDIO
+50.636650868878355
+
+
+9. Promedio individual por estudiante
+-------------------------------------
+Entrada:
+Muéstrame nombre y nota promedio de cada estudiante
+
+SQL generado:
+SELECT t2.PrimerNombre AS NOMBRE, AVG(t3.NotaSeccion) AS PROMEDIO
+FROM ESTUDIANTE t1
+JOIN PERSONA t2 ON t2.PersonaID = t1.PersonaID
+JOIN CURSA t3 ON t3.PersonaID = t1.PersonaID
+GROUP BY t1.PersonaID, t2.PrimerNombre
+
+Salida (muestra):
+NOMBRE    | PROMEDIO
+Muhammet  | 67.2
+Leman     | 66.6
+Altuğ     | 41.4
+Doğuş     | 49.4
+Murat     | 63.2
+
+Filas devueltas: 128
+
+
+10. Nombre, apellido y promedio individual
+------------------------------------------
+Entrada:
+Muéstrame nombre y apellido y promedio de NotaSeccion de cada estudiante
+
+Salida (muestra):
+NOMBRE    | APELLIDO  | PROMEDIO
+Muhammet  | Şancı     | 67.2
+Leman     | Sultanova | 66.6
+Altuğ     | Şahin     | 41.4
+Doğuş     | Şengül    | 49.4
+Murat     | Koruk     | 63.2
+
+Filas devueltas: 128
+
+
+11. Promedio agrupado por departamento
+--------------------------------------
+Entrada:
+Dame el promedio de calificaciones de los estudiantes por departamento
+
+Salida (muestra):
+DEPARTAMENTO                            | PROMEDIO
+EU Department of Computer Engineering   | 50.636650868878355
+
+Filas devueltas: 1
+
+
+12. Filtro con promedio mayor
+-----------------------------
+Entrada:
+Muéstrame los estudiantes con promedio mayor a 70
+
+SQL generado:
+SELECT t1.* FROM ESTUDIANTE t1
+WHERE t1.PersonaID IN (
+  SELECT sq1.PersonaID FROM CURSA sq1
+  GROUP BY sq1.PersonaID
+  HAVING AVG(sq1.NotaSeccion) > ?
+)
+
+Parámetros: [70]
+Salida (muestra):
+PersonaID | FechaNacimiento | CodDepto
+1029      | 2000-03-06      | 1000
+1050      | 2002-04-22      | 1000
+1071      | 2000-06-24      | 1000
+1092      | 1999-06-11      | 1000
+1093      | 1998-02-21      | 1000
+
+Filas devueltas: 6
+
+
+13. Filtro numérico con rango
+-----------------------------
+Entrada:
+Muéstrame los cursos con créditos entre 3 y 5
+
+SQL generado:
+SELECT t1.* FROM CURSO t1
+WHERE t1.Creditos BETWEEN ? AND ?
+
+Parámetros: [3, 5]
+Salida:
+CodCurso | NombreCurso | Creditos
+1124     | Datos       | 3
+
+Filas devueltas: 1
+
+
+14. Filtro de texto: contiene
+-----------------------------
+Entrada:
+Muéstrame los cursos cuyo nombre contiene 'Datos'
+
+Salida:
+CodCurso | NombreCurso | Creditos
+1122     | Datos       | 1
+1124     | Datos       | 3
+
+Filas devueltas: 2
+
+
+15. Filtro de texto: comienza con
+---------------------------------
+Entrada:
+Muéstrame los cursos cuyo nombre empieza con 'A'
+
+Salida (muestra):
+CodCurso | NombreCurso
+1006     | Ayrık Yapılar
+1007     | Algoritma ve Programlama II
+1014     | Automata Theory
+1032     | Analysis of Algorithms
+1034     | Ağ Teknolojileri
+
+Filas devueltas: 9
+
+
+16. Resultado vacío
+------------------
+Entrada:
+Muéstrame los cursos cuyo nombre termina con 'ión'
+
+SQL generado:
+SELECT t1.* FROM CURSO t1
+WHERE t1.NombreCurso LIKE ?
+
+Parámetros: ['%ión']
+Salida: ninguna fila.
+
+
+17. Negación de una condición
+-----------------------------
+Entrada:
+Muéstrame los cursos que no tienen más de 3 créditos
+
+Salida (muestra):
+CodCurso | NombreCurso                 | Creditos
+1004     | Matematik II                | 1
+1005     | Fizik II                    | 1
+1006     | Ayrık Yapılar               | 1
+1007     | Algoritma ve Programlama II | 1
+1008     | Introduction to Computer Science | 1
+
+Filas devueltas: 116
+
+
+18. Relación cursos y profesores
+--------------------------------
+Entrada:
+Muéstrame los cursos y sus profesores
+
+Salida (muestra):
+CodCurso | NombreCurso | PROFESORES
+1004     | Matematik II | Muhammet Şancı
+1004     | Matematik II | Leman Sultanova
+1004     | Matematik II | Altuğ Şahin
+
+Nota: la asociación mostrada por la base debe interpretarse según el diagrama y los datos cargados.
+
+Filas devueltas: 14592
+
+
+19. Relación cursos y estudiantes
+---------------------------------
+Entrada:
+Muéstrame los cursos y sus estudiantes
+
+Salida (muestra):
+CodCurso | NombreCurso        | ESTUDIANTES
+1004     | Matematik II       | Muhammet Şancı
+1059     | Mikroservisler     | Muhammet Şancı
+1074     | Logic Design       | Muhammet Şancı
+1035     | Veri Bilimine Giriş| Leman Sultanova
+
+Filas devueltas: 596
+
+
+20. Filtro con relación y límite
+--------------------------------
+Entrada:
+Lista los estudiantes asociados al departamento de Computer Engineering ordenados por Apellido descendente limite 5
+
+Salida:
+PersonaID | FechaNacimiento | CodDepto
+1006      | 2003-06-12      | 1000
+1056      | 2000-09-13      | 1000
+1338      | 2001-11-09      | 1007
+1003      | 2002-08-12      | 1000
+1263      | 2000-04-24      | 1005
+
+Filas devueltas: 5
+
+
+21. Orden descendente por créditos
+---------------------------------
+Entrada:
+Lista los cursos ordenados por créditos descendente
+
+Salida (muestra):
+CodCurso | NombreCurso | Creditos
+1124     | Datos       | 3
+1004     | Matematik II| 1
+1005     | Fizik II    | 1
+1006     | Ayrık Yapılar| 1
+1007     | Algoritma ve Programlama II | 1
+
+Filas devueltas: 117
+
+
+22. Límite de resultados
+------------------------
+Entrada:
+Dame los primeros 5 cursos
+
+Salida:
+CodCurso | NombreCurso                     | Creditos
+1004     | Matematik II                    | 1
+1005     | Fizik II                        | 1
+1006     | Ayrık Yapılar                   | 1
+1007     | Algoritma ve Programlama II     | 1
+1008     | Introduction to Computer Science| 1
+
+Filas devueltas: 5
+
+
+23. Máximo de una columna
+-------------------------
+Entrada:
+Muéstrame el máximo de créditos de los cursos
+
+Salida:
+MAXIMO
+3
+
+
+24. Mínimo de una columna
+-------------------------
+Entrada:
+Muéstrame el mínimo de créditos de los cursos
+
+Salida:
+MINIMO
+1
+
+
+25. Insertar un curso
+---------------------
+Entrada:
+Inserta en cursos NombreCurso='Datos', Creditos=3
+
+SQL generado:
+INSERT INTO CURSO (NombreCurso, Creditos) VALUES (?, ?)
+
+Parámetros: ['Datos', 3]
+Resultado esperado: una fila afectada. No ejecutar si la carga debe permanecer sin cambios.
+
+
+26. Agregar un curso con nombre y créditos
+------------------------------------------
+Entrada:
+Agrega un curso llamado Arquitectura con 4 créditos
+
+SQL generado esperado:
+INSERT INTO CURSO (NombreCurso, Creditos) VALUES (?, ?)
+
+Resultado esperado: una fila afectada.
+
+
+27. Actualizar cursos
+---------------------
+Entrada:
+Actualiza cursos establece Creditos=4 donde CodCurso igual a 1
+
+SQL generado:
+UPDATE CURSO SET Creditos = ? WHERE CodCurso = ?
+
+Parámetros: [4, 1]
+Resultado esperado: cero o más filas afectadas según el curso existente.
+
+
+28. Cambiar un valor por nombre
+-------------------------------
+Entrada:
+Cambia los créditos a 4 en el curso Arquitectura
+
+Resultado esperado: una operación UPDATE aplicada solo al curso que coincida con el nombre Arquitectura.
+
+
+29. Eliminar por identificador
+-------------------------------
+Entrada:
+Elimina cursos donde CodCurso igual a 1
+
+SQL generado:
+DELETE FROM CURSO WHERE CodCurso = ?
+
+Parámetros: [1]
+Resultado esperado: una fila afectada si existe el curso con CodCurso 1.
+
+
+30. Eliminar por nombre
+-----------------------
+Entrada:
+Borra el curso cuyo nombre sea Arquitectura
+
+Resultado esperado: una operación DELETE aplicada solo al curso cuyo nombre coincida con Arquitectura.
+
+Nota: las operaciones INSERT, UPDATE y DELETE modifican la base de datos. Conviene usar una copia o ejecutar ejemplos CRUD solo durante pruebas controladas.

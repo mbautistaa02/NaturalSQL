@@ -203,6 +203,14 @@ class SemanticAnalyzer:
                     and isinstance(query.projection[0], Aggregate)
             ):
                 select = [group_select, resolver.select_item(query.projection[0])]
+            elif any(isinstance(item, Aggregate) for item in query.projection):
+                selected = [resolver.select_item(item) for item in query.projection]
+                select = selected
+                for item in query.projection:
+                    if isinstance(item, Attribute):
+                        expression = resolver.resolve_attribute(item)
+                        if expression not in group_by:
+                            group_by.append(expression)
             elif (
                     len(query.projection) == 1
                     and isinstance(query.projection[0], Attribute)
