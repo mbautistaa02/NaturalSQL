@@ -1,4 +1,4 @@
-# Generated from SpanishSQLParser.g4 by ANTLR 4.13.2
+# Generated from /Users/luisa/Documents/UNAL/lenguajes/11/NaturalSQL/grammar/SpanishSQLParser.g4 by ANTLR 4.13.2
 # encoding: utf-8
 from antlr4 import *
 from io import StringIO
@@ -487,6 +487,14 @@ class SpanishSQLParser ( Parser ):
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_consulta
 
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterConsulta" ):
+                listener.enterConsulta(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitConsulta" ):
+                listener.exitConsulta(self)
+
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitConsulta" ):
                 return visitor.visitConsulta(self)
@@ -588,6 +596,14 @@ class SpanishSQLParser ( Parser ):
 
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_consultaSelect
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterConsultaSelect" ):
+                listener.enterConsultaSelect(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitConsultaSelect" ):
+                listener.exitConsultaSelect(self)
 
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitConsultaSelect" ):
@@ -793,6 +809,14 @@ class SpanishSQLParser ( Parser ):
 
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_consultaInsert
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterConsultaInsert" ):
+                listener.enterConsultaInsert(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitConsultaInsert" ):
+                listener.exitConsultaInsert(self)
 
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitConsultaInsert" ):
@@ -1125,6 +1149,14 @@ class SpanishSQLParser ( Parser ):
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_consultaUpdate
 
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterConsultaUpdate" ):
+                listener.enterConsultaUpdate(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitConsultaUpdate" ):
+                listener.exitConsultaUpdate(self)
+
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitConsultaUpdate" ):
                 return visitor.visitConsultaUpdate(self)
@@ -1373,6 +1405,14 @@ class SpanishSQLParser ( Parser ):
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_consultaDelete
 
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterConsultaDelete" ):
+                listener.enterConsultaDelete(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitConsultaDelete" ):
+                listener.exitConsultaDelete(self)
+
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitConsultaDelete" ):
                 return visitor.visitConsultaDelete(self)
@@ -1513,6 +1553,14 @@ class SpanishSQLParser ( Parser ):
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_asignacionNatural
 
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterAsignacionNatural" ):
+                listener.enterAsignacionNatural(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitAsignacionNatural" ):
+                listener.exitAsignacionNatural(self)
+
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitAsignacionNatural" ):
                 return visitor.visitAsignacionNatural(self)
@@ -1569,6 +1617,14 @@ class SpanishSQLParser ( Parser ):
 
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_datoNatural
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterDatoNatural" ):
+                listener.enterDatoNatural(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitDatoNatural" ):
+                listener.exitDatoNatural(self)
 
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitDatoNatural" ):
@@ -1662,6 +1718,14 @@ class SpanishSQLParser ( Parser ):
 
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_asignacion
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterAsignacion" ):
+                listener.enterAsignacion(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitAsignacion" ):
+                listener.exitAsignacion(self)
 
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitAsignacion" ):
@@ -1760,6 +1824,14 @@ class SpanishSQLParser ( Parser ):
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_verboConsulta
 
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterVerboConsulta" ):
+                listener.enterVerboConsulta(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitVerboConsulta" ):
+                listener.exitVerboConsulta(self)
+
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitVerboConsulta" ):
                 return visitor.visitVerboConsulta(self)
@@ -1819,6 +1891,14 @@ class SpanishSQLParser ( Parser ):
 
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_determinante
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterDeterminante" ):
+                listener.enterDeterminante(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitDeterminante" ):
+                listener.exitDeterminante(self)
 
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitDeterminante" ):
@@ -1889,6 +1969,14 @@ class SpanishSQLParser ( Parser ):
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_identificador
 
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterIdentificador" ):
+                listener.enterIdentificador(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitIdentificador" ):
+                listener.exitIdentificador(self)
+
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitIdentificador" ):
                 return visitor.visitIdentificador(self)
@@ -1940,6 +2028,14 @@ class SpanishSQLParser ( Parser ):
 
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_entidad
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterEntidad" ):
+                listener.enterEntidad(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitEntidad" ):
+                listener.exitEntidad(self)
 
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitEntidad" ):
@@ -1997,6 +2093,14 @@ class SpanishSQLParser ( Parser ):
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_atributoSimple
 
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterAtributoSimple" ):
+                listener.enterAtributoSimple(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitAtributoSimple" ):
+                listener.exitAtributoSimple(self)
+
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitAtributoSimple" ):
                 return visitor.visitAtributoSimple(self)
@@ -2050,6 +2154,14 @@ class SpanishSQLParser ( Parser ):
 
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_atributo
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterAtributo" ):
+                listener.enterAtributo(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitAtributo" ):
+                listener.exitAtributo(self)
 
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitAtributo" ):
@@ -2121,6 +2233,14 @@ class SpanishSQLParser ( Parser ):
 
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_seleccion
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterSeleccion" ):
+                listener.enterSeleccion(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitSeleccion" ):
+                listener.exitSeleccion(self)
 
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitSeleccion" ):
@@ -2205,6 +2325,14 @@ class SpanishSQLParser ( Parser ):
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_limiteInicial
 
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterLimiteInicial" ):
+                listener.enterLimiteInicial(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitLimiteInicial" ):
+                listener.exitLimiteInicial(self)
+
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitLimiteInicial" ):
                 return visitor.visitLimiteInicial(self)
@@ -2274,6 +2402,14 @@ class SpanishSQLParser ( Parser ):
 
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_proyeccion
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterProyeccion" ):
+                listener.enterProyeccion(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitProyeccion" ):
+                listener.exitProyeccion(self)
 
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitProyeccion" ):
@@ -2345,6 +2481,14 @@ class SpanishSQLParser ( Parser ):
 
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_agregado
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterAgregado" ):
+                listener.enterAgregado(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitAgregado" ):
+                listener.exitAgregado(self)
 
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitAgregado" ):
@@ -2425,6 +2569,14 @@ class SpanishSQLParser ( Parser ):
 
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_clausulaDonde
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterClausulaDonde" ):
+                listener.enterClausulaDonde(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitClausulaDonde" ):
+                listener.exitClausulaDonde(self)
 
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitClausulaDonde" ):
@@ -2535,6 +2687,14 @@ class SpanishSQLParser ( Parser ):
 
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_clausulaJoin
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterClausulaJoin" ):
+                listener.enterClausulaJoin(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitClausulaJoin" ):
+                listener.exitClausulaJoin(self)
 
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitClausulaJoin" ):
@@ -2707,6 +2867,14 @@ class SpanishSQLParser ( Parser ):
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_valorNombre
 
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterValorNombre" ):
+                listener.enterValorNombre(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitValorNombre" ):
+                listener.exitValorNombre(self)
+
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitValorNombre" ):
                 return visitor.visitValorNombre(self)
@@ -2846,6 +3014,14 @@ class SpanishSQLParser ( Parser ):
 
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_condicion
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterCondicion" ):
+                listener.enterCondicion(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitCondicion" ):
+                listener.exitCondicion(self)
 
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitCondicion" ):
@@ -3118,6 +3294,14 @@ class SpanishSQLParser ( Parser ):
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_operador
 
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterOperador" ):
+                listener.enterOperador(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitOperador" ):
+                listener.exitOperador(self)
+
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitOperador" ):
                 return visitor.visitOperador(self)
@@ -3381,6 +3565,14 @@ class SpanishSQLParser ( Parser ):
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_valor
 
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterValor" ):
+                listener.enterValor(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitValor" ):
+                listener.exitValor(self)
+
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitValor" ):
                 return visitor.visitValor(self)
@@ -3445,6 +3637,14 @@ class SpanishSQLParser ( Parser ):
 
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_clausulaAgrupacion
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterClausulaAgrupacion" ):
+                listener.enterClausulaAgrupacion(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitClausulaAgrupacion" ):
+                listener.exitClausulaAgrupacion(self)
 
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitClausulaAgrupacion" ):
@@ -3514,6 +3714,14 @@ class SpanishSQLParser ( Parser ):
 
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_clausulaOrden
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterClausulaOrden" ):
+                listener.enterClausulaOrden(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitClausulaOrden" ):
+                listener.exitClausulaOrden(self)
 
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitClausulaOrden" ):
@@ -3591,6 +3799,14 @@ class SpanishSQLParser ( Parser ):
 
         def getRuleIndex(self):
             return SpanishSQLParser.RULE_clausulaLimite
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterClausulaLimite" ):
+                listener.enterClausulaLimite(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitClausulaLimite" ):
+                listener.exitClausulaLimite(self)
 
         def accept(self, visitor:ParseTreeVisitor):
             if hasattr( visitor, "visitClausulaLimite" ):

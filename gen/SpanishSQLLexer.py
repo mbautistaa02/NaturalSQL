@@ -1,4 +1,4 @@
-# Generated from SpanishSQLLexer.g4 by ANTLR 4.13.2
+# Generated from /Users/luisa/Documents/UNAL/lenguajes/11/NaturalSQL/grammar/SpanishSQLLexer.g4 by ANTLR 4.13.2
 from antlr4 import *
 from io import StringIO
 import sys

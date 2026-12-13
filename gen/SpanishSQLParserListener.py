@@ -1,4 +1,4 @@
-# Generated from NaturalSQL/grammar/SpanishSQLParser.g4 by ANTLR 4.13.2
+# Generated from /Users/luisa/Documents/UNAL/lenguajes/11/NaturalSQL/grammar/SpanishSQLParser.g4 by ANTLR 4.13.2
 from antlr4 import *
 if "." in __name__:
     from .SpanishSQLParser import SpanishSQLParser
@@ -14,6 +14,69 @@ class SpanishSQLParserListener(ParseTreeListener):
 
     # Exit a parse tree produced by SpanishSQLParser#consulta.
     def exitConsulta(self, ctx:SpanishSQLParser.ConsultaContext):
+        pass
+
+
+    # Enter a parse tree produced by SpanishSQLParser#consultaSelect.
+    def enterConsultaSelect(self, ctx:SpanishSQLParser.ConsultaSelectContext):
+        pass
+
+    # Exit a parse tree produced by SpanishSQLParser#consultaSelect.
+    def exitConsultaSelect(self, ctx:SpanishSQLParser.ConsultaSelectContext):
+        pass
+
+
+    # Enter a parse tree produced by SpanishSQLParser#consultaInsert.
+    def enterConsultaInsert(self, ctx:SpanishSQLParser.ConsultaInsertContext):
+        pass
+
+    # Exit a parse tree produced by SpanishSQLParser#consultaInsert.
+    def exitConsultaInsert(self, ctx:SpanishSQLParser.ConsultaInsertContext):
+        pass
+
+
+    # Enter a parse tree produced by SpanishSQLParser#consultaUpdate.
+    def enterConsultaUpdate(self, ctx:SpanishSQLParser.ConsultaUpdateContext):
+        pass
+
+    # Exit a parse tree produced by SpanishSQLParser#consultaUpdate.
+    def exitConsultaUpdate(self, ctx:SpanishSQLParser.ConsultaUpdateContext):
+        pass
+
+
+    # Enter a parse tree produced by SpanishSQLParser#consultaDelete.
+    def enterConsultaDelete(self, ctx:SpanishSQLParser.ConsultaDeleteContext):
+        pass
+
+    # Exit a parse tree produced by SpanishSQLParser#consultaDelete.
+    def exitConsultaDelete(self, ctx:SpanishSQLParser.ConsultaDeleteContext):
+        pass
+
+
+    # Enter a parse tree produced by SpanishSQLParser#asignacionNatural.
+    def enterAsignacionNatural(self, ctx:SpanishSQLParser.AsignacionNaturalContext):
+        pass
+
+    # Exit a parse tree produced by SpanishSQLParser#asignacionNatural.
+    def exitAsignacionNatural(self, ctx:SpanishSQLParser.AsignacionNaturalContext):
+        pass
+
+
+    # Enter a parse tree produced by SpanishSQLParser#datoNatural.
+    def enterDatoNatural(self, ctx:SpanishSQLParser.DatoNaturalContext):
+        pass
+
+    # Exit a parse tree produced by SpanishSQLParser#datoNatural.
+    def exitDatoNatural(self, ctx:SpanishSQLParser.DatoNaturalContext):
+        pass
+
+
+    # Enter a parse tree produced by SpanishSQLParser#asignacion.
+    def enterAsignacion(self, ctx:SpanishSQLParser.AsignacionContext):
+        pass
+
+    # Exit a parse tree produced by SpanishSQLParser#asignacion.
+    def exitAsignacion(self, ctx:SpanishSQLParser.AsignacionContext):
         pass
 
 
