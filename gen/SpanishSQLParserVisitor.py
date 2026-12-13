@@ -1,4 +1,4 @@
-# Generated from C:/Users/ramir/Desktop/SEMESTRE-9/lenguajes/NaturalSQL/grammar/SpanishSQLParser.g4 by ANTLR 4.13.2
+# Generated from SpanishSQLParser.g4 by ANTLR 4.13.2
 from antlr4 import *
 if "." in __name__:
     from .SpanishSQLParser import SpanishSQLParser
@@ -11,6 +11,41 @@ class SpanishSQLParserVisitor(ParseTreeVisitor):
 
     # Visit a parse tree produced by SpanishSQLParser#consulta.
     def visitConsulta(self, ctx:SpanishSQLParser.ConsultaContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SpanishSQLParser#consultaSelect.
+    def visitConsultaSelect(self, ctx:SpanishSQLParser.ConsultaSelectContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SpanishSQLParser#consultaInsert.
+    def visitConsultaInsert(self, ctx:SpanishSQLParser.ConsultaInsertContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SpanishSQLParser#consultaUpdate.
+    def visitConsultaUpdate(self, ctx:SpanishSQLParser.ConsultaUpdateContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SpanishSQLParser#consultaDelete.
+    def visitConsultaDelete(self, ctx:SpanishSQLParser.ConsultaDeleteContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SpanishSQLParser#asignacionNatural.
+    def visitAsignacionNatural(self, ctx:SpanishSQLParser.AsignacionNaturalContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SpanishSQLParser#datoNatural.
+    def visitDatoNatural(self, ctx:SpanishSQLParser.DatoNaturalContext):
+        return self.visitChildren(ctx)
+
+
+    # Visit a parse tree produced by SpanishSQLParser#asignacion.
+    def visitAsignacion(self, ctx:SpanishSQLParser.AsignacionContext):
         return self.visitChildren(ctx)
 
 

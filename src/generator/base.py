@@ -1,5 +1,5 @@
 from src.generator.dialects import Dialect
-from src.semantic.analyzer import ResolvedQuery
+from src.semantic.analyzer import ResolvedMutation, ResolvedQuery
 
 
 class SQLGenerator:
@@ -7,6 +7,40 @@ class SQLGenerator:
         self.dialect = dialect
 
     def generate(self, query: ResolvedQuery) -> str:
+        if isinstance(query, ResolvedMutation):
+            if query.operation == "INSERT":
+                columns = ", ".join(column for column, _ in query.assignments)
+                placeholders = []
+                position = 1
+                for _, value in query.assignments:
+                    if value is None:
+                        placeholders.append("NULL")
+                    else:
+                        placeholders.append(self.dialect.parameter(position))
+                        position += 1
+                return f"INSERT INTO {query.table} ({columns})\nVALUES ({', '.join(placeholders)})"
+
+            if query.operation == "UPDATE":
+                assignments = []
+                position = 1
+                for column, value in query.assignments:
+                    if value is None:
+                        assignments.append(f"{column} = NULL")
+                    else:
+                        assignments.append(f"{column} = {self.dialect.parameter(position)}")
+                        position += 1
+                lines = [f"UPDATE {query.table}", "SET " + ", ".join(assignments)]
+                if query.where:
+                    lines.append("WHERE")
+                    lines.extend(f"  {condition}{' AND' if index < len(query.where) - 1 else ''}" for index, condition in enumerate(query.where))
+                return "\n".join(lines)
+
+            lines = [f"DELETE FROM {query.table}"]
+            if query.where:
+                lines.append("WHERE")
+                lines.extend(f"  {condition}{' AND' if index < len(query.where) - 1 else ''}" for index, condition in enumerate(query.where))
+            return "\n".join(lines)
+
         prefix = "SELECT DISTINCT" if query.distinct else "SELECT"
         lines = [prefix]
 

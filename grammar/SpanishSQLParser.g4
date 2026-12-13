@@ -5,6 +5,13 @@ options {
 }
 
 consulta
+    : consultaSelect
+    | consultaInsert
+    | consultaUpdate
+    | consultaDelete
+    ;
+
+consultaSelect
     : verboConsulta (TODOS | TODAS)? seleccion HAY?
       clausulaDonde?
       clausulaJoin*
@@ -14,8 +21,60 @@ consulta
       EOF
     ;
 
+consultaInsert
+    : (INSERTAR | INSERTA | AGREGAR | AGREGA | CREAR | CREA | AÑADIR | AÑADE | REGISTRAR | REGISTRA | GUARDAR | GUARDA)
+      (EN | A | AL)? determinante? entidad
+      (CON | VALORES)? asignacion (COMA asignacion)* EOF
+    | (INSERTAR | INSERTA | AGREGAR | AGREGA | CREAR | CREA | AÑADIR | AÑADE | REGISTRAR | REGISTRA | GUARDAR | GUARDA)
+      (EN | A | AL)? determinante? entidad
+      (LLAMADO | LLAMADA) valorNombre
+      (CON datoNatural ((COMA | Y) datoNatural)*)?
+      EOF
+    | (INSERTAR | INSERTA | AGREGAR | AGREGA | CREAR | CREA | AÑADIR | AÑADE | REGISTRAR | REGISTRA | GUARDAR | GUARDA)
+      (EN | A | AL)? determinante? entidad
+      (CON)? NOMBRE valorNombre
+      ((COMA | Y) datoNatural)*
+      EOF
+    ;
+
+consultaUpdate
+    : (ACTUALIZAR | ACTUALIZA | MODIFICAR | MODIFICA | CAMBIAR | CAMBIA | PONER | PONE) entidad
+      (ESTABLECE | ESTABLECER | ASIGNAR | CON)
+      asignacion (COMA asignacion)*
+      clausulaDonde EOF
+    | (CAMBIAR | CAMBIA | PONER | PONE) (LOS | LAS)? asignacionNatural
+      EN determinante? entidad valorNombre EOF
+    | (ACTUALIZAR | ACTUALIZA | MODIFICAR | MODIFICA | CAMBIAR | CAMBIA | PONER | PONE)
+      determinante? entidad (LLAMADO | LLAMADA) valorNombre
+      (ESTABLECE | ESTABLECER | ESTABLECIENDO | PONIENDO | ASIGNAR)
+      asignacion (COMA asignacion)* EOF
+    ;
+
+consultaDelete
+    : (ELIMINAR | ELIMINA | BORRAR | BORRA | QUITAR | QUITA | RETIRAR | RETIRA | SUPRIMIR | SUPRIME) entidad
+      clausulaDonde EOF
+    | (ELIMINAR | ELIMINA | BORRAR | BORRA | QUITAR | QUITA | RETIRAR | RETIRA | SUPRIMIR | SUPRIME) determinante? entidad
+      ((CUYO | CUYA) atributoSimple (SEA | ES) valorNombre
+       | (LLAMADO | LLAMADA) valorNombre
+       | CON NOMBRE valorNombre
+       | NOMBRE valorNombre) EOF
+    ;
+
+asignacionNatural
+    : atributoSimple A valor
+    ;
+
+datoNatural
+    : valor atributoSimple
+    | atributoSimple (EQ | IGUAL A?) valor
+    ;
+
+asignacion
+    : atributoSimple (EQ | IGUAL A?) valor
+    ;
+
 verboConsulta
-    : MUESTRAME | MOSTRAR | LISTA | LISTAR | DAME | CONSULTA | EXPONGA
+    : MUESTRAME | MOSTRAR | LISTA | LISTAR | DAME | CONSULTA | EXPONGA | SELECCIONA
 
     | CALCULA | CUENTA | CUANTOS | CUANTAS
     ;
@@ -28,6 +87,7 @@ determinante
 identificador
     : ID
     | ORDEN | PROMEDIO | SUMA | MINIMO | MAXIMO | CANTIDAD | LIMITE
+    | NOMBRE
     ;
 
 entidad

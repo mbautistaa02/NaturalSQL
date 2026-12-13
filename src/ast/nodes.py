@@ -53,3 +53,11 @@ class Query:
     limit: Optional[int] = None
     count: bool = False
     distinct: bool = False
+
+
+@dataclass
+class Mutation:
+    operation: str
+    entity: str
+    assignments: list = field(default_factory=list)
+    conditions: list = field(default_factory=list)

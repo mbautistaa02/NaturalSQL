@@ -11,6 +11,7 @@ from src.ast.nodes import (
     Relation,
     Selection,
     Query,
+    Mutation,
 )
 
 AGGREGATE_FUNCTIONS = {
@@ -25,7 +26,16 @@ COUNT_VERBS = {"cuenta", "cuantos", "cuantas"}
 
 
 class ASTBuilder(SpanishSQLParserVisitor):
-    def visitConsulta(self, ctx: SpanishSQLParser.ConsultaContext) -> Query:
+    def visitConsulta(self, ctx: SpanishSQLParser.ConsultaContext):
+        if ctx.consultaInsert():
+            return self.visit(ctx.consultaInsert())
+        if ctx.consultaUpdate():
+            return self.visit(ctx.consultaUpdate())
+        if ctx.consultaDelete():
+            return self.visit(ctx.consultaDelete())
+        return self.visit(ctx.consultaSelect())
+
+    def visitConsultaSelect(self, ctx: SpanishSQLParser.ConsultaSelectContext) -> Query:
         verb = ctx.verboConsulta().getText().upper()
         selection : Selection = self.visit(ctx.seleccion())
 
@@ -67,6 +77,98 @@ class ASTBuilder(SpanishSQLParserVisitor):
             query.limit = int(ctx.clausulaLimite().NUMERO().getText())
 
         return query
+
+    def visitConsultaInsert(self, ctx: SpanishSQLParser.ConsultaInsertContext) -> Mutation:
+        if ctx.LLAMADO() or ctx.LLAMADA() or ctx.NOMBRE():
+            assignments = [(Attribute(name="nombre"), self._parse_nombre(ctx.valorNombre()))]
+            assignments.extend(self.visit(dato) for dato in ctx.datoNatural())
+            return Mutation(
+                operation="INSERT",
+                entity=self._entity_name(ctx.entidad()),
+                assignments=assignments,
+            )
+
+        return Mutation(
+            operation="INSERT",
+            entity=self._entity_name(ctx.entidad()),
+            assignments=[self.visit(asignacion) for asignacion in ctx.asignacion()],
+        )
+
+    def visitConsultaUpdate(self, ctx: SpanishSQLParser.ConsultaUpdateContext) -> Mutation:
+        if ctx.asignacionNatural():
+            assignment = self.visit(ctx.asignacionNatural())
+            condition = Condition(
+                attribute=Attribute(name="nombre"),
+                operator="=",
+                value=self._parse_nombre(ctx.valorNombre()),
+            )
+            return Mutation(
+                operation="UPDATE",
+                entity=self._entity_name(ctx.entidad()),
+                assignments=[assignment],
+                conditions=[condition],
+            )
+
+        if ctx.valorNombre():
+            condition = Condition(
+                attribute=Attribute(name="nombre"),
+                operator="=",
+                value=self._parse_nombre(ctx.valorNombre()),
+            )
+            return Mutation(
+                operation="UPDATE",
+                entity=self._entity_name(ctx.entidad()),
+                assignments=[self.visit(asignacion) for asignacion in ctx.asignacion()],
+                conditions=[condition],
+            )
+
+        return Mutation(
+            operation="UPDATE",
+            entity=self._entity_name(ctx.entidad()),
+            assignments=[self.visit(asignacion) for asignacion in ctx.asignacion()],
+            conditions=self.visit(ctx.clausulaDonde()),
+        )
+
+    def visitConsultaDelete(self, ctx: SpanishSQLParser.ConsultaDeleteContext) -> Mutation:
+        if ctx.clausulaDonde():
+            conditions = self.visit(ctx.clausulaDonde())
+        elif ctx.atributoSimple():
+            conditions = [Condition(
+                attribute=Attribute(name=self._simple_name(ctx.atributoSimple())),
+                operator="=",
+                value=self._parse_nombre(ctx.valorNombre()),
+            )]
+        else:
+            conditions = [Condition(
+                attribute=Attribute(name="nombre"),
+                operator="=",
+                value=self._parse_nombre(ctx.valorNombre()),
+            )]
+        return Mutation(
+            operation="DELETE",
+            entity=self._entity_name(ctx.entidad()),
+            conditions=conditions,
+        )
+
+    def visitAsignacion(self, ctx: SpanishSQLParser.AsignacionContext):
+        attribute = Attribute(name=self._simple_name(ctx.atributoSimple()))
+        value = self._parse_valor(ctx.valor())
+        return attribute, value
+
+    def visitAsignacionNatural(self, ctx: SpanishSQLParser.AsignacionNaturalContext):
+        attribute = Attribute(name=self._simple_name(ctx.atributoSimple()))
+        value = self._parse_valor(ctx.valor())
+        return attribute, value
+
+    def visitDatoNatural(self, ctx: SpanishSQLParser.DatoNaturalContext):
+        if ctx.atributoSimple():
+            attribute = Attribute(name=self._simple_name(ctx.atributoSimple()))
+            value = self._parse_valor(ctx.valor())
+            return attribute, value
+
+        attribute = Attribute(name=self._simple_name(ctx.atributoSimple()))
+        value = self._parse_valor(ctx.valor())
+        return attribute, value
 
     def visitSeleccion(self, ctx: SpanishSQLParser.SeleccionContext) -> Selection:
         entity = self._entity_name(ctx.entidad())
@@ -237,6 +339,15 @@ class ASTBuilder(SpanishSQLParserVisitor):
         if val_ctx.CADENA():
             return val_ctx.CADENA().getText().strip("'\"")
         return val_ctx.getText()
+
+    def _parse_nombre(self, ctx: SpanishSQLParser.ValorNombreContext) -> str:
+        if ctx.CADENA():
+            return ctx.CADENA().getText().strip("'\"")
+        if hasattr(ctx, "ID"):
+            identifiers = ctx.ID()
+            if identifiers:
+                return " ".join(identifier.getText() for identifier in identifiers)
+        return ctx.getText()
 
     def _parse_number(self, text: str) -> int | float:
         return float(text) if "." in text else int(text)

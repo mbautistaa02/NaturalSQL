@@ -9,6 +9,7 @@ fragment FU: [UuÚú];
 
 // Verbos de consulta
 MUESTRAME : [Mm][Uu]FE[Ss][Tt][Rr]FA[Mm]FE;
+SELECCIONA : [Se][Ee][Ll][Ee][Cc][Cc][Ii][Oo][Nn][Aa];
 MOSTRAR   : [Mm][Oo][Ss][Tt][Rr]FA[Rr];
 LISTA     : [Ll][Ii][Ss][Tt]FA;
 LISTAR    : [Ll][Ii][Ss][Tt]FA[Rr];
@@ -19,6 +20,49 @@ CUENTA    : [Cc][Uu]FE[Nn][Tt]FA;
 CUANTOS   : [Cc][Uu]FA[Nn][Tt][Oo][Ss];
 CUANTAS   : [Cc][Uu]FA[Nn][Tt]FA[Ss];
 EXPONGA   : [Ee][Xx][Pp][Oo][Nn][Gg]FA;
+
+// Operaciones CRUD
+INSERTAR  : [Ii][Nn][Ss][Ee][Rr][Tt]FA[Rr];
+INSERTA   : [Ii][Nn][Ss][Ee][Rr][Tt]FA;
+AGREGAR   : [Aa][Gg][Rr][Ee][Gg]FA[Rr];
+AGREGA    : [Aa][Gg][Rr][Ee][Gg]FA;
+AÑADIR    : [Aa][Ññ][Aa][Dd][Ii][Rr];
+AÑADE     : [Aa][Ññ][Aa][Dd][Ee];
+REGISTRAR : [Rr][Ee][Gg][Ii][Ss][Tt][Rr]FA[Rr];
+REGISTRA  : [Rr][Ee][Gg][Ii][Ss][Tt][Rr]FA;
+GUARDAR   : [Gg][Uu]FA[Rr][Dd]FA[Rr];
+GUARDA    : [Gg][Uu]FA[Rr][Dd]FA;
+CREAR     : [Cc][Rr][Ee]FA[Rr];
+CREA      : [Cc][Rr][Ee]FA;
+ACTUALIZAR: [Aa][Cc][Tt][Uu]FA[Ll][Ii][Zz]FA[Rr];
+ACTUALIZA : [Aa][Cc][Tt][Uu]FA[Ll][Ii][Zz]FA;
+MODIFICAR : [Mm][Oo][Dd][Ii][Ff][Ii][Cc]FA[Rr];
+MODIFICA  : [Mm][Oo][Dd][Ii][Ff][Ii][Cc]FA;
+ELIMINAR  : [Ee][Ll][Ii][Mm][Ii][Nn]FA[Rr];
+ELIMINA   : [Ee][Ll][Ii][Mm][Ii][Nn]FA;
+BORRAR    : [Bb][Oo][Rr][Rr]FA[Rr];
+BORRA     : [Bb][Oo][Rr][Rr]FA;
+QUITAR    : [Qq][Uu][Ii][Tt]FA[Rr];
+QUITA     : [Qq][Uu][Ii][Tt]FA;
+RETIRAR   : [Rr][Ee][Tt][Ii][Rr]FA[Rr];
+RETIRA    : [Rr][Ee][Tt][Ii][Rr]FA;
+SUPRIMIR  : [Ss][Uu][Pp][Rr][Ii][Mm][Ii][Rr];
+SUPRIME   : [Ss][Uu][Pp][Rr][Ii][Mm][Ee];
+CAMBIAR   : [Cc]FA[Mm][Bb][Ii]FA[Rr];
+CAMBIA    : [Cc]FA[Mm][Bb][Ii]FA;
+PONER     : [Pp][Oo][Nn][Ee][Rr];
+PONE      : [Pp][Oo][Nn][Ee];
+LLAMADO   : [Ll][Ll][Aa][Mm]FA[Dd][Oo];
+LLAMADA   : [Ll][Ll][Aa][Mm]FA[Dd]FA;
+NOMBRE    : [Nn][Oo][Mm][Bb][Rr][Ee];
+ES        : [Ee][Ss];
+SEA       : [Ss][Ee]FA;
+ESTABLECE : [Ee][Ss][Tt]FA[Bb][Ll][Ee][Cc][Ee];
+ESTABLECER: [Ee][Ss][Tt]FA[Bb][Ll][Ee][Cc][Ee][Rr];
+ESTABLECIENDO: [Ee][Ss][Tt]FA[Bb][Ll][Ee][Cc][Ii][Ee][Nn][Dd][Oo];
+PONIENDO  : [Pp][Oo][Nn][Ii][Ee][Nn][Dd][Oo];
+ASIGNAR   : [Aa][Ss][Ii][Gg][Nn]FA[Rr];
+VALORES   : [Vv]FA[Ll][Oo][Rr][Ee][Ss];
 
 // Determinantes
 TODOS    : [Tt][Oo][Dd][Oo][Ss];
@@ -77,6 +121,8 @@ ESTA      : FE[Ss][Tt]FA;
 ESTAN     : FE[Ss][Tt]FA[Nn];
 PERTENECE : [Pp]FE[Rr][Tt]FE[Nn]FE[Cc]FE;
 PERTENECEN: [Pp]FE[Rr][Tt]FE[Nn]FE[Cc]FE[Nn];
+ASOCIADO  : [Aa][Ss][Oo][Cc][Ii]FA[Dd][Oo];
+ASOCIADOS : [Aa][Ss][Oo][Cc][Ii]FA[Dd][Oo][Ss];
 
 // Agregaciones
 PROMEDIO  : [Pp][Rr][Oo][Mm]FE[Dd][Ii][Oo];
@@ -107,6 +153,7 @@ LT        : '<';
 LPAREN    : '(';
 RPAREN    : ')';
 PUNTO     : '.';
+COMA      : ',';
 
 // Literales (FECHA antes que NUMERO para que 2024-01-01 no se parta)
 FECHA     : [0-9]{4} '-' [0-9]{2} '-' [0-9]{2}
@@ -123,4 +170,4 @@ ID        : [a-zA-ZáéíóúÁÉÍÓÚñÑüÜ_]
 
 // Ignorados (se quita '.' de PUNTUACION para permitir tabla.columna)
 WS        : [ \t\r\n]+ -> skip;
-PUNTUACION: [,;:¿?¡!] -> skip;
+PUNTUACION: [;:¿?¡!] -> skip;

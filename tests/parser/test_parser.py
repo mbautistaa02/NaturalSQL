@@ -88,6 +88,72 @@ class ParserTest(unittest.TestCase):
         self.assertEqual(query.joins[0].kind, "JOIN")
         self.assertEqual(query.joins[0].entity, "profesores")
 
+    def test_crud_mutations(self):
+        query = parse_spanish("Inserta en cursos NombreCurso='Datos', Creditos=3")
+        self.assertEqual(query.operation, "INSERT")
+        self.assertEqual(query.entity, "cursos")
+
+        query = parse_spanish("Actualiza cursos establece Creditos=4 donde CodCurso=1")
+        self.assertEqual(query.operation, "UPDATE")
+        self.assertEqual(len(query.assignments), 1)
+        self.assertEqual(len(query.conditions), 1)
+
+        query = parse_spanish("Elimina cursos donde CodCurso=1")
+        self.assertEqual(query.operation, "DELETE")
+
+    def test_natural_crud_variants(self):
+        query = parse_spanish("Agrega un curso llamado Arquitectura con 4 créditos")
+        self.assertEqual(query.operation, "INSERT")
+        self.assertEqual(query.entity, "curso")
+        assignments = {attribute.name: value for attribute, value in query.assignments}
+        self.assertEqual(assignments["nombre"], "Arquitectura")
+        self.assertEqual(assignments["créditos"], 4)
+
+        query = parse_spanish("Cambia los créditos a 4 en el curso Arquitectura")
+        self.assertEqual(query.operation, "UPDATE")
+        self.assertEqual(query.assignments[0][1], 4)
+        self.assertEqual(query.conditions[0].attribute.name, "nombre")
+        self.assertEqual(query.conditions[0].value, "Arquitectura")
+
+        query = parse_spanish("Agrega un curso llamado Arquitectura con creaditos = 4 y codNombre igual a 1001")
+        assignments = {attribute.name: value for attribute, value in query.assignments}
+        self.assertEqual(assignments["creaditos"], 4)
+        self.assertEqual(assignments["codNombre"], 1001)
+
+        query = parse_spanish("Agrega un curso llamado Arquitectura con 4 créditos y 3 nivel")
+        assignments = {attribute.name: value for attribute, value in query.assignments}
+        self.assertEqual(assignments, {"nombre": "Arquitectura", "créditos": 4, "nivel": 3})
+
+        query = parse_spanish("Añade un curso llamado Arquitectura con Creditos igual a 4")
+        self.assertEqual(query.operation, "INSERT")
+
+        query = parse_spanish("Registra un curso con nombre Arquitectura y creaditos = 4")
+        self.assertEqual(query.operation, "INSERT")
+
+        query = parse_spanish("Modifica el curso llamado Arquitectura estableciendo Creditos=4")
+        self.assertEqual(query.operation, "UPDATE")
+
+        query = parse_spanish("Borra el curso llamado Arquitectura")
+        self.assertEqual(query.operation, "DELETE")
+
+        query = parse_spanish("Retira el curso nombre Arquitectura")
+        self.assertEqual(query.operation, "DELETE")
+
+        for sentence in (
+            "Retira el curso con nombre Arquitectura",
+            "Suprime el curso cuyo nombre es Arquitectura",
+            "Borra el curso cuyo nombre sea Arquitectura",
+            "Elimina el curso llamado Arquitectura",
+        ):
+            query = parse_spanish(sentence)
+            self.assertEqual(query.operation, "DELETE")
+            self.assertEqual(query.conditions[0].value, "Arquitectura")
+
+        query = parse_spanish("Borra el curso cuyo nombre sea Arquitectura")
+        self.assertEqual(query.operation, "DELETE")
+        self.assertEqual(query.conditions[0].attribute.name, "nombre")
+        self.assertEqual(query.conditions[0].value, "Arquitectura")
+
     def test_invalid_sentence_raises_syntax_error(self):
         with self.assertRaises(SyntaxError):
             parse_spanish("Muéstrame")

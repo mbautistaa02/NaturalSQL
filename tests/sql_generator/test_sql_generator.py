@@ -58,6 +58,41 @@ class SqliteGeneratorTest(unittest.TestCase):
         self.assertIn("NOT (t1.CREDITS > ?)", sql)
         self.assertEqual(params, [3])
 
+    def test_crud_mutations(self):
+        sql, params = compile_spanish_to_sql(
+            "Inserta en cursos NombreCurso='Datos', Creditos=3"
+        )
+        self.assertIn("INSERT INTO CURSO", sql)
+        self.assertEqual(params, ["Datos", 3])
+
+        sql, params = compile_spanish_to_sql(
+            "Actualiza cursos establece Creditos=4 donde CodCurso igual a 1"
+        )
+        self.assertIn("UPDATE CURSO", sql)
+        self.assertIn("SET Creditos = ?", sql)
+        self.assertEqual(params, [4, 1])
+
+        sql, params = compile_spanish_to_sql(
+            "Elimina cursos donde CodCurso = 1"
+        )
+        self.assertIn("DELETE FROM CURSO", sql)
+        self.assertEqual(params, [1])
+
+    def test_natural_insert_assignment_variants(self):
+        sql, params = compile_spanish_to_sql(
+            "Agrega un curso llamado Arquitectura con creaditos = 4 y codNombre igual a 1001"
+        )
+        self.assertIn("INSERT INTO CURSO (NombreCurso, Creditos, CodCurso)", sql)
+        self.assertEqual(params, ["Arquitectura", 4, 1001])
+
+    def test_mutation_condition_has_no_select_alias(self):
+        sql, params = compile_spanish_to_sql(
+            "Elimina cursos donde NombreCurso='sin eliminar'"
+        )
+        self.assertIn("WHERE\n  NombreCurso = ?", sql)
+        self.assertNotIn("t1.", sql)
+        self.assertEqual(params, ["sin eliminar"])
+
     def test_date_functions(self):
         sql, params = compile_spanish_to_sql(
             "Muéstrame los estudiantes con nacimiento después de 2000"

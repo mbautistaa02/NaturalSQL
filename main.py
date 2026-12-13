@@ -1,9 +1,33 @@
+import sqlite3
 import subprocess
 from pathlib import Path
 from typing import List
+
+import pandas as pd
 import streamlit as st
 from GUI.db_analysis import render_db_analysis
 from src.pipeline import compile_spanish_to_sql
+
+def execute_sql(sql: str, params: list) -> tuple[str, object | None]:
+    root = Path(__file__).resolve().parent
+    db_path = root / "identifier.sqlite"
+
+    with sqlite3.connect(db_path) as connection:
+        connection.row_factory = sqlite3.Row
+        cursor = connection.execute(sql, params)
+
+        operation = sql.strip().split(None, 1)[0].upper()
+        if operation == "SELECT":
+            rows = cursor.fetchall()
+            if not rows:
+                return "select", pd.DataFrame(columns=[description[0] for description in cursor.description])
+
+            columns = [description[0] for description in cursor.description]
+            return "select", pd.DataFrame([tuple(row) for row in rows], columns=columns)
+
+        connection.commit()
+        return "mutation", cursor.rowcount
+
 
 st.set_page_config(
     page_title="Natural SQL",
@@ -95,6 +119,27 @@ def render_nl_guide() -> None:
             language="text",
         )
 
+    with st.expander("Operaciones CRUD"):
+        st.markdown(
+            "Use **Inserta**, **Actualiza** o **Elimina**. Las actualizaciones y eliminaciones requieren **donde**."
+        )
+        st.code(
+            "Inserta en cursos NombreCurso='Datos', Creditos=3\n"
+            "Agrega un curso llamado Arquitectura con 4 créditos y 3 nivel\n"
+            "Añade un curso nombre Arquitectura con creaditos = 4\n"
+            "Registra un curso con nombre Arquitectura y Creditos igual a 4\n"
+            "Actualiza cursos establece Creditos=4 donde CodCurso igual a 1\n"
+            "Cambia los créditos a 4 en el curso Arquitectura\n"
+            "Elimina cursos donde CodCurso igual a 1\n"
+            "Borra el curso cuyo nombre sea Arquitectura\n"
+            "Retira el curso con nombre Arquitectura\n"
+            "Suprime el curso cuyo nombre es Arquitectura\n"
+            "Añade un curso llamado Arquitectura con Creditos igual a 4\n"
+            "Registra un curso con nombre Arquitectura y creaditos igual a 4\n"
+            "Modifica el curso llamado Arquitectura estableciendo Creditos=4",
+            language="text",
+        )
+
     with st.expander("Relaciones entre tablas (JOIN)"):
         st.markdown(
             "Une entidades usando **`y sus`**, **`con sus`**, **`de`**, **`del`**, "
@@ -151,6 +196,18 @@ FRASES: List[str] = [
     "Muéstrame el PrimerNombre y Apellido de los estudiantes donde NotaSeccion mayor o igual a 80 y sus cursos ordenado por Apellido ascendente limite 10",
     "Lista los estudiantes asociados al departamento de Computer Engineering ordenados por Apellido descendente limite 5",
     "Muéstrame el NombreCurso y créditos de los cursos que tienen créditos entre 3 y 5 impartidos por profesores del departamento de Computer Engineering ordenado por créditos descendente",
+    "Inserta en cursos NombreCurso='Datos', Creditos=3",
+    "Agrega un curso llamado Arquitectura con 4 créditos",
+    "Actualiza cursos establece Creditos=4 donde CodCurso igual a 1",
+    "Cambia los créditos a 4 en el curso Arquitectura",
+    "Elimina cursos donde CodCurso igual a 1",
+    "Borra el curso cuyo nombre sea Arquitectura",
+    "Añade un curso llamado Arquitectura con Creditos igual a 4",
+    "Registra un curso con nombre Arquitectura y creaditos igual a 4",
+    "Modifica el curso llamado Arquitectura estableciendo Creditos=4",
+    "Borra el curso llamado Arquitectura",
+    "Retira el curso nombre Arquitectura",
+    "Suprime el curso cuyo nombre sea Arquitectura",
 
 ]
 
@@ -201,3 +258,39 @@ with tab_sql:
                     if parametros:
                         st.caption("Parámetros de la consulta")
                         st.code(repr(parametros), language="python")
+
+                    st.session_state["generated_sql"] = sql
+                    st.session_state["generated_params"] = parametros
+
+        if "generated_sql" in st.session_state:
+            st.subheader("Resultado")
+            ejecutar = st.button(
+                "Ejecutar consulta",
+                icon=":material/play_arrow:",
+                use_container_width=True,
+            )
+
+            if ejecutar:
+                try:
+                    operation, result = execute_sql(
+                        st.session_state["generated_sql"],
+                        st.session_state["generated_params"],
+                    )
+                except sqlite3.DatabaseError as error:
+                    st.error(f"Error al ejecutar SQL: {error}")
+                else:
+                    if operation == "select":
+                        if result.empty:
+                            st.info("La consulta no devolvió filas.")
+                        else:
+                            st.success(f"Se devolvieron {len(result)} fila(s).")
+                            st.dataframe(result, hide_index=True, use_container_width=True)
+                            csv = result.to_csv(index=False).encode("utf-8")
+                            st.download_button(
+                                "Descargar resultado CSV",
+                                csv,
+                                file_name="resultado_consulta.csv",
+                                mime="text/csv",
+                            )
+                    else:
+                        st.success(f"Operación completada: {result} fila(s) afectada(s).")

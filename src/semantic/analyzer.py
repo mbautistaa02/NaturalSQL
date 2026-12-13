@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
-from src.ast.nodes import Aggregate, Attribute, Condition, OrderBy, Query, Relation
+from src.ast.nodes import Aggregate, Attribute, Condition, OrderBy, Query, Relation, Mutation
 from src.errors.compilation_errors import SemanticError
 from src.generator.dialects import Dialect, SQLiteDialect
 from pathlib import Path
@@ -34,6 +34,15 @@ class ResolvedQuery:
     distinct: bool = False
 
 
+@dataclass
+class ResolvedMutation:
+    operation: str
+    table: str
+    assignments: list = field(default_factory=list)
+    where: list = field(default_factory=list)
+    params: list = field(default_factory=list)
+
+
 AGGREGATE_LABELS = {
     "AVG": "PROMEDIO",
     "SUM": "SUMA",
@@ -55,7 +64,18 @@ class _DefaultCatalog:
         return default_catalog.find_entity(name)
 
     def find_columns(self, table: str, name: str):
-        return default_catalog.find_columns(table, name)
+        normalized = default_catalog.normalize(name)
+        aliases = {
+            "creaditos": "creditos",
+            "credito": "creditos",
+            "codnombre": "codcurso",
+            "codigonombre": "codcurso",
+        }
+        resolved_name = aliases.get(normalized, name)
+        columns = default_catalog.find_columns(table, resolved_name)
+        if not columns and normalized in {"nombre", "nombres"}:
+            columns = default_catalog.find_columns(table, "NombreCurso")
+        return columns
 
     def find_root_override(self, table: str, name: str):
         return default_catalog.find_root_override(table, name)
@@ -91,6 +111,51 @@ class SemanticAnalyzer:
         self.dialect = dialect or SQLiteDialect()
 
     def analyze(self, query: Query) -> ResolvedQuery:
+        if isinstance(query, Mutation):
+            root = self.catalog.find_entity(query.entity)
+            if root is None:
+                raise SemanticError(f"Entidad no reconocida: {query.entity}")
+
+            assignments = []
+            params = []
+            for attribute, value in query.assignments:
+                columns = self.catalog.find_columns(root, attribute.name)
+                if not columns:
+                    raise SemanticError(f"Columna no reconocida: {attribute.name}")
+                assignments.append((columns[0], value))
+                if value is not None:
+                    params.append(value)
+
+            where = []
+            for condition in query.conditions:
+                columns = self.catalog.find_columns(root, condition.attribute.name)
+                if not columns:
+                    raise SemanticError(f"Columna no reconocida: {condition.attribute.name}")
+
+                column = columns[0]
+                if condition.operator == "BETWEEN":
+                    sql = f"{column} BETWEEN {self.dialect.parameter(len(params) + 1)} AND {self.dialect.parameter(len(params) + 2)}"
+                    params.extend([condition.value, condition.value2])
+                elif condition.operator == "LIKE":
+                    sql = f"{column} LIKE {self.dialect.parameter(len(params) + 1)}"
+                    params.append(condition.value)
+                else:
+                    sql = f"{column} {condition.operator} {self.dialect.parameter(len(params) + 1)}"
+                    params.append(condition.value)
+
+                where.append(f"NOT ({sql})" if condition.negated else sql)
+
+            if query.operation in {"UPDATE", "DELETE"} and not where:
+                raise SemanticError("Las operaciones UPDATE y DELETE requieren una condición WHERE.")
+
+            return ResolvedMutation(
+                operation=query.operation,
+                table=root,
+                assignments=assignments,
+                where=where,
+                params=params,
+            )
+
         root = self.catalog.find_entity(query.entity)
         if root is None:
             raise SemanticError(f"Entidad no reconocida: {query.entity}")
