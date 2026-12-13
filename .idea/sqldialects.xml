@@ -3,6 +3,6 @@
   <component name="SqlDialectMappings">
     <file url="file://$PROJECT_DIR$/database/InsertStatements.sql" dialect="SQLite" />
     <file url="file://$PROJECT_DIR$/database/RelationalConstraints.sql" dialect="SQLite" />
-    <file url="file://$PROJECT_DIR$/database/schema.sql" dialect="SQLite" />
+    <file url="file://$PROJECT_DIR$/database/Schema.sql" dialect="SQLite" />
   </component>
 </project>

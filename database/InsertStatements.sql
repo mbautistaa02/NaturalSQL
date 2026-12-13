@@ -133,7 +133,7 @@ INSERT OR IGNORE INTO PROF_ASISTENTE (PersonaID) VALUES
 (9142),
 (9143);
 
-INSERT INTO PROF_ASOCIADO (PersonaID) VALUES
+INSERT OR IGNORE INTO PROF_ASOCIADO (PersonaID) VALUES
 (9009),
 (9010),
 (9011),
@@ -176,7 +176,7 @@ INSERT OR IGNORE INTO FACULTAD (NombreFacultad, TelFacultad, OficinaFacultad, De
 ('Middle East Technical University Faculty of Engineering', '3122102000', 'Dumlupınar / Çankaya / Ankara', 9064),
 ('Yıldız Technical University Faculty of Engineering', '2324868412', 'Davutpaşa / Esenler / İstanbul', 9093);
 
-INSERT INTO CURSO (CodCurso, NombreCurso, DescCurso, Creditos, Nivel, CodCurriculo, TipoCurso) VALUES
+INSERT OR IGNORE INTO CURSO (CodCurso, NombreCurso, DescCurso, Creditos, Nivel, CodCurriculo, TipoCurso) VALUES
 (1000, 'Matematik I', NULL, 5, 1, 100000, 1),
 (1001, 'Fizik I', NULL, 5, 1, 100000, 1),
 (1002, 'Algoritma ve Programlama I', NULL, 7, 1, 100000, 1),
@@ -300,7 +300,7 @@ INSERT INTO CURSO (CodCurso, NombreCurso, DescCurso, Creditos, Nivel, CodCurricu
 (1120, 'Microservices', NULL, 3, 8, 100001, 2),
 (1121, 'Parallel Programing Principles', NULL, 3, 8, 100001, 2);
 
-INSERT INTO CURRICULO (CodCurriculo, Vigencia, TipoEducacion, IdiomaEducacion, CodDepto) VALUES
+INSERT OR IGNORE INTO CURRICULO (CodCurriculo, Vigencia, TipoEducacion, IdiomaEducacion, CodDepto) VALUES
 (100000, '2026', 0, 'EN-TR', 1000),
 (100001, '2030', 0, 'EN', 1000),
 (100002, '2026', 0, 'EN', 1001),
@@ -312,7 +312,7 @@ INSERT INTO CURRICULO (CodCurriculo, Vigencia, TipoEducacion, IdiomaEducacion, C
 (100008, '2030', 0, 'EN', 1007),
 (100009, '2030', 0, 'EN', 1008);
 
-INSERT INTO DEPARTAMENTO (CodDepto, NombreDepto, OficinaDepto, TelDepto, AreaDepto, NombreFacultad, DirectorID, FechaInicioDir) VALUES
+INSERT OR IGNORE INTO DEPARTAMENTO (CodDepto, NombreDepto, OficinaDepto, TelDepto, AreaDepto, NombreFacultad, DirectorID, FechaInicioDir) VALUES
 (1000, 'EU Department of Computer Engineering', 'Bornova / İzmir', '2323887221', 10, 'Ege University Faculty of Engineering', 9000, '2022-09-13'),
 (1001, 'METU Department of Computer Engineering', 'Çankaya / Ankara', '3127383784', 10, 'Middle East Technical University Faculty of Engineering', 9057, '2020-10-15'),
 (1002, 'METU Department of Software Engineering', 'Çankaya / Ankara', '3127438484', 11, 'Middle East Technical University Faculty of Engineering', 9033, '2021-12-29'),
@@ -323,12 +323,12 @@ INSERT INTO DEPARTAMENTO (CodDepto, NombreDepto, OficinaDepto, TelDepto, AreaDep
 (1007, 'ITU Department of Computer Engineering', 'Ayazağa / İstanbul', '2126373625', 10, 'İstanbul Technical University Faculty of Engineering', 9101, '2019-06-30'),
 (1008, 'ITU Department of Artificial Intelligence Engineering', 'Ayazağa / İstanbul', '2125362725', 12, 'İstanbul Technical University Faculty of Engineering', 9119, '2015-09-15');
 
-INSERT INTO ESPECIALIDAD_DEPTO (CodEspecialidad, NombreEspecialidad) VALUES
+INSERT OR IGNORE INTO ESPECIALIDAD_DEPTO (CodEspecialidad, NombreEspecialidad) VALUES
     (10, 'Computer Engineering'),
     (11, 'Software Engineering'),
     (12, 'Artificial Intelligence Engineering');
 
-INSERT INTO MIEMBRO_FACULTAD (PersonaID, CodDepto, TipoDocente) VALUES
+INSERT OR IGNORE INTO MIEMBRO_FACULTAD (PersonaID, CodDepto, TipoDocente) VALUES
 (9000, 1000, 4),
 (9001, 1000, 4),
 (9002, 1000, 4),
@@ -493,7 +493,7 @@ INSERT INTO MIEMBRO_FACULTAD (PersonaID, CodDepto, TipoDocente) VALUES
 (9161, NULL, 1),
 (9162, NULL, 4);
 
-INSERT INTO INSTRUCTOR (InstructorID) VALUES
+INSERT OR IGNORE INTO INSTRUCTOR (InstructorID) VALUES
 (9000),
 (9001),
 (9002),
@@ -615,7 +615,7 @@ INSERT INTO INSTRUCTOR (InstructorID) VALUES
 (9152),
 (9162);
 
-INSERT INTO LABORATORIO (SeccionID, DiasLab, EdificioLab, NumSalaLab) VALUES
+INSERT OR IGNORE INTO LABORATORIO (SeccionID, DiasLab, EdificioLab, NumSalaLab) VALUES
 (100155, '00100', 'Main', 6),
 (100156, '01000', 'Main', 6),
 (100157, '01000', 'Main', 7),
@@ -634,7 +634,7 @@ INSERT INTO LABORATORIO (SeccionID, DiasLab, EdificioLab, NumSalaLab) VALUES
 (100170, '01000', 'Main', 16),
 (100171, '01000', 'Main', 7);
 
-INSERT INTO OBLIGATORIO (CodCurso) VALUES
+INSERT OR IGNORE INTO OBLIGATORIO (CodCurso) VALUES
 (1000),
 (1001),
 (1002),
@@ -710,7 +710,7 @@ INSERT INTO OBLIGATORIO (CodCurso) VALUES
 (1115),
 (1116);
 
-INSERT INTO NO_TECNICO (CodCurso) VALUES
+INSERT OR IGNORE INTO NO_TECNICO (CodCurso) VALUES
 (1029),
 (1038),
 (1047),
@@ -728,7 +728,7 @@ INSERT INTO NO_TECNICO (CodCurso) VALUES
 (1112),
 (1113);
 
-INSERT INTO OPCIONAL (CodCurso) VALUES
+INSERT OR IGNORE INTO OPCIONAL (CodCurso) VALUES
 (1025),
 (1026),
 (1027),
@@ -778,7 +778,7 @@ INSERT INTO OPCIONAL (CodCurso) VALUES
 (1120),
 (1121);
 
-INSERT INTO PERSONA (PersonaID, PrimerNombre, SegundoNombre, Apellido, Telefono, Direccion) VALUES
+INSERT OR IGNORE INTO PERSONA (PersonaID, PrimerNombre, SegundoNombre, Apellido, Telefono, Direccion) VALUES
 (1000, 'Muhammet', NULL, 'Şancı', '5558111709', '23 Nisan / Nilüfer'),
 (1001, 'Leman', NULL, 'Sultanova', '5477572644', 'Yaylacık / Buca'),
 (1002, 'Altuğ', NULL, 'Şahin', '5325042567', 'Mavişehir / Bostanlı'),
@@ -1343,7 +1343,7 @@ INSERT INTO PERSONA (PersonaID, PrimerNombre, SegundoNombre, Apellido, Telefono,
 (9161, 'Erdem', NULL, 'Kara', '5521815874', 'HU Altındağ / Ankara'),
 (9162, 'Mehmet', 'Cahit', 'Güran', '5191774385', 'HU Altındağ / Ankara');
 
-INSERT INTO PROFESOR (PersonaID) VALUES
+INSERT OR IGNORE INTO PROFESOR (PersonaID) VALUES
 (9000),
 (9001),
 (9002),
@@ -1395,7 +1395,7 @@ INSERT INTO PROFESOR (PersonaID) VALUES
 (9152),
 (9162);
 
-INSERT INTO ASISTENTE_INV (PersonaID) VALUES
+INSERT OR IGNORE INTO ASISTENTE_INV (PersonaID) VALUES
 (9021),
 (9022),
 (9023),
@@ -1440,7 +1440,7 @@ INSERT INTO ASISTENTE_INV (PersonaID) VALUES
 (9160),
 (9161);
 
-INSERT INTO SECCION (SeccionID, Semestre, AnioSeccion, CodCurso) VALUES
+INSERT OR IGNORE INTO SECCION (SeccionID, Semestre, AnioSeccion, CodCurso) VALUES
 (100000, 0, '2022', 1000),
 (100001, 0, '2022', 1001),
 (100002, 0, '2022', 1002),
@@ -1581,7 +1581,7 @@ INSERT INTO SECCION (SeccionID, Semestre, AnioSeccion, CodCurso) VALUES
 (100170, 0, '2022', 1083),
 (100171, 0, '2022', 1084);
 
-INSERT INTO ESTUDIANTE (PersonaID, FechaNacimiento, CodDepto) VALUES
+INSERT OR IGNORE INTO ESTUDIANTE (PersonaID, FechaNacimiento, CodDepto) VALUES
 (1000, '2001-11-19', 1000),
 (1001, '1999-02-23', 1000),
 (1002, '1999-09-13', 1000),
@@ -1983,7 +1983,7 @@ INSERT INTO ESTUDIANTE (PersonaID, FechaNacimiento, CodDepto) VALUES
 (1398, '1998-07-17', 1008),
 (1399, '2000-10-07', 1008);
 
-INSERT INTO ESTUDIOS (PersonaID, NumTesis, NombreTesis, TipoTesis, AnioPublicacion) VALUES
+INSERT OR IGNORE INTO ESTUDIOS (PersonaID, NumTesis, NombreTesis, TipoTesis, AnioPublicacion) VALUES
 (9000, 100000, 'Machine Learning on Data Models', 'Ph.D.', '2000'),
 (9000, 100001, 'Relational Database Models', 'M.Sc.', '1996'),
 (9001, 100002, 'Computer Networks and Modern Systems', 'Ph.D.', '1983'),
@@ -2053,7 +2053,7 @@ INSERT INTO ESTUDIOS (PersonaID, NumTesis, NombreTesis, TipoTesis, AnioPublicaci
 (9033, 100066, 'Design Patterns and OOP', 'B.Sc.', '2001'),
 (9033, 100067, 'Metasezgisel Algoritmalar ve Eniyileme', 'M.Sc.', '1989');
 
-INSERT INTO TEMAS (CodCurso, Tema) VALUES
+INSERT OR IGNORE INTO TEMAS (CodCurso, Tema) VALUES
 (1000, 'Calculations'),
 (1000, 'Functions'),
 (1000, 'Graphics'),
@@ -2543,7 +2543,7 @@ INSERT INTO TEMAS (CodCurso, Tema) VALUES
 (1121, 'Programming'),
 (1121, 'Software');
 
-INSERT INTO CURSA (PersonaID, SeccionID, NotaSeccion) VALUES
+INSERT OR IGNORE INTO CURSA (PersonaID, SeccionID, NotaSeccion) VALUES
 (1000, 100004, 53),
 (1000, 100059, 47),
 (1000, 100064, 62),
@@ -3045,7 +3045,7 @@ INSERT INTO CURSA (PersonaID, SeccionID, NotaSeccion) VALUES
 (1100, 100036, 96),
 (1100, 100084, 9);
 
-INSERT INTO CURSA (PersonaID, SeccionID, NotaSeccion) VALUES
+INSERT OR IGNORE INTO CURSA (PersonaID, SeccionID, NotaSeccion) VALUES
 (1100, 100099, 60),
 (1101, 100001, 1),
 (1101, 100021, 56),
@@ -3180,7 +3180,7 @@ INSERT INTO CURSA (PersonaID, SeccionID, NotaSeccion) VALUES
 (1127, 100086, 70),
 (1127, 100119, 75);
 
-INSERT INTO DICTA (SeccionID, InstructorID) VALUES
+INSERT OR IGNORE INTO DICTA (SeccionID, InstructorID) VALUES
 (100000, 9006),
 (100001, 9004),
 (100002, 9007),
@@ -3304,7 +3304,7 @@ INSERT INTO DICTA (SeccionID, InstructorID) VALUES
 (100120, 9011),
 (100121, 9009);
 
-INSERT INTO TECNICO (CodCurso) VALUES
+INSERT OR IGNORE INTO TECNICO (CodCurso) VALUES
 (1025),
 (1026),
 (1027),
@@ -3338,7 +3338,7 @@ INSERT INTO TECNICO (CodCurso) VALUES
 (1120),
 (1121);
 
-INSERT INTO TEORICO (SeccionID, DiasTeoria, EdificioTeoria, NumSalaTeoria) VALUES
+INSERT OR IGNORE INTO TEORICO (SeccionID, DiasTeoria, EdificioTeoria, NumSalaTeoria) VALUES
 (100000, '01111', 'Main', 8),
 (100001, '10010', 'Main', 7),
 (100002, '10110', 'Main', 1),
