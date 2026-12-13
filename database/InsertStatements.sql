@@ -1,4 +1,4 @@
-INSERT INTO AREAS (PersonaID, NumTesis, Area) VALUES
+INSERT OR IGNORE INTO AREAS (PersonaID, NumTesis, Area) VALUES
 (9000, 100000, 'Database'),
 (9000, 100000, 'Relational Model'),
 (9000, 100001, 'Big Data'),
@@ -95,7 +95,7 @@ INSERT INTO AREAS (PersonaID, NumTesis, Area) VALUES
 (9032, 100065, 'Algorithm'),
 (9033, 100066, 'Network');
 
-INSERT INTO PROF_ASISTENTE (PersonaID) VALUES
+INSERT OR IGNORE INTO PROF_ASISTENTE (PersonaID) VALUES
 (9014),
 (9015),
 (9016),
@@ -169,7 +169,7 @@ INSERT INTO PROF_ASOCIADO (PersonaID) VALUES
 (9145),
 (9150);
 
-INSERT INTO FACULTAD (NombreFacultad, TelFacultad, OficinaFacultad, DecanoID) VALUES
+INSERT OR IGNORE INTO FACULTAD (NombreFacultad, TelFacultad, OficinaFacultad, DecanoID) VALUES
 ('Ege University Faculty of Engineering', '2323881032', 'Erzene / Bornova / İzmir', 9020),
 ('Hacettepe University Faculty of Engineering', '3123055000', 'Hacettepe / Altındağ / Ankara', 9162),
 ('İstanbul Technical University Faculty of Engineering', '2122852900', 'Reşitpaşa / Sarıyer / İstanbul', 9121),
